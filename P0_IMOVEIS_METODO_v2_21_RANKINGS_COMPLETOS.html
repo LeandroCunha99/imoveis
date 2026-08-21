@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>P0 v2.21 — Análise Patrimonial Imobiliária</title>
+<style>
+:root{--bg:#f3f6f7;--panel:#ffffff;--ink:#1f2d33;--muted:#68777e;--line:#d7e0e4;--accent:#164e63;--accent2:#4f7180;--soft:#edf3f5;--warn:#91631e;--bad:#8a3434;--ok:#356b63;--gold:#9a7614;--shadow:0 10px 30px rgba(25,54,66,.08)}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit} button{cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#123b4a;color:#f5f8f9;padding:24px 18px;position:sticky;top:0;height:100vh}.brand{font-weight:750;letter-spacing:.02em;font-size:18px;margin-bottom:4px}.brand-sub{font-size:12px;color:#bfd0d7;margin-bottom:28px;line-height:1.4}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#dce8ec;text-align:left;padding:11px 12px;border-radius:10px}.nav button.active,.nav button:hover{background:#245f73;color:#fff}.main{padding:28px;min-width:0}.topline{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:22px}.topline h1{margin:0;font-size:28px}.topline p{margin:6px 0 0;color:var(--muted)}
+.grid{display:grid;gap:16px}.grid.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.metric strong{display:block;font-size:28px}.metric span{color:var(--muted);font-size:13px}.section{margin-top:18px}.section h2{font-size:18px;margin:0 0 12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:0;background:var(--accent);color:white;border-radius:10px;padding:10px 14px;font-weight:650}.btn.secondary{background:#e5eef2;color:#164e63}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}.btn.danger{background:#8a2d2d}.btn.small{padding:7px 10px;font-size:13px}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700;background:#e9f0f3;color:#405b66}.pill.gold{background:#fff5ce;color:#7c5b00}.pill.warn{background:#fff2d8;color:#7b5610}.pill.ok{background:#e7f4ec;color:#285f45}.pill.bad{background:#f7e5e5;color:#7f2929}.pill.info{background:#e6f0f4;color:#315f70}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:white}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}.table th{background:#edf3f5;color:#526b75;font-size:12px;text-transform:uppercase;letter-spacing:.04em}.table tr:last-child td{border-bottom:0}.table tr.clickable:hover{background:#f1f5f6;cursor:pointer}.muted{color:var(--muted)}.hidden{display:none!important}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#526b75;font-weight:700;text-transform:uppercase;letter-spacing:.035em}.field input,.field select,.field textarea{width:100%;border:1px solid #ccd9de;border-radius:10px;background:#fff;padding:10px 11px;color:var(--ink)}.field textarea{min-height:84px;resize:vertical}.source{font-size:11px;color:#6b7f87}.summary-box{background:#f1f5f6;border:1px solid var(--line);border-radius:12px;padding:14px}.steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 20px}.step{font-size:12px;padding:6px 9px;border-radius:999px;background:#e7eef1;color:#62757d}.step.done{background:#e4f0ee;color:#356b63}.step.current{background:#dcebf0;color:#164e63;font-weight:700}.notice{border-left:4px solid var(--accent2);background:#edf4f6;padding:12px 14px;border-radius:10px}.notice.warn{border-color:#b17c1b;background:#fff7e7}.notice.bad{border-color:#963c3c;background:#fff0f0}.notice.gold{border-color:#b58b18;background:#fff8dc}.kvs{display:grid;grid-template-columns:180px 1fr;gap:8px 14px;font-size:14px}.kvs div:nth-child(odd){color:#60747d}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow:auto}.tab{padding:10px 12px;border:0;background:transparent;color:#5a7079;font-weight:650;border-bottom:3px solid transparent;white-space:nowrap}.tab.active{color:var(--accent);border-bottom-color:var(--accent)}.modal{position:fixed;inset:0;background:rgba(10,25,32,.42);display:grid;place-items:center;padding:20px;z-index:20}.modal-panel{width:min(920px,96vw);max-height:90vh;overflow:auto;background:white;border-radius:16px;padding:20px;box-shadow:0 24px 80px rgba(0,0,0,.25)}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.xbtn{border:0;background:#e8eff2;border-radius:9px;padding:6px 10px}.year-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.year-item{display:grid;grid-template-columns:70px 1fr;gap:6px;align-items:center;background:#f1f5f6;border:1px solid var(--line);border-radius:10px;padding:8px}.rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.rank-card h3{margin:0 0 10px;font-size:16px}.empty{padding:24px;text-align:center;color:var(--muted)}.footer-note{margin-top:18px;font-size:12px;color:#6f8188}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+@media(max-width:1000px){.grid.cards,.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:1fr}.side{height:auto;position:static}.nav{grid-template-columns:repeat(4,1fr)}.main{padding:18px}}
+@media(max-width:700px){.grid.cards,.rank-grid,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{grid-template-columns:1fr 1fr}.year-grid{grid-template-columns:1fr 1fr}.kvs{grid-template-columns:1fr}}
+
+/* v1.7 — IPE integrado */
+.ipe-card{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.ipe-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.ipe-score{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+.ipe-label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ipe-band{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:700}
+.ipe-memory{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:grid;gap:7px}
+.ipe-memory-row{display:flex;justify-content:space-between;gap:16px;font-size:13px}
+.ipe-memory-row strong{text-align:right}
+.ipe-note{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.45}
+
+
+/* v1.8 — IVI hierárquico e ranking final opinativo */
+.ivi-card{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.ivi-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.ivi-title{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ivi-position{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+.ivi-class{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:700}
+.ivi-class.gold{background:#f5ebc8;color:#7b5b00;border:1px solid #e0ca7d}
+.ivi-memory{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:grid;gap:7px}
+.ivi-row{display:flex;justify-content:space-between;gap:16px;font-size:13px}
+.ivi-row strong{text-align:right}
+.ivi-note,.ivi-disclaimer{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.45}
+.ivi-disclaimer{padding:12px 14px;border-left:3px solid var(--accent2);background:var(--soft)}
+.final-ranking{margin-top:18px}
+.final-ranking table{width:100%;border-collapse:collapse}
+.final-ranking th,.final-ranking td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+.final-ranking th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.final-ranking .ranknum{font-weight:800;color:var(--accent)}
+.final-ranking .goldrow td{background:#fbf7e9}
+
+
+/* v1.9 — Relatório Individual */
+.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.report-sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow);color:var(--ink)}
+.report-cover{padding-bottom:20px;border-bottom:2px solid var(--accent);margin-bottom:22px}
+.report-kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.report-title{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 8px;color:var(--accent)}
+.report-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
+.report-meta .meta{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.report-meta .meta span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.report-meta .meta strong{font-size:14px}
+.report-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+.report-summary .box{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.report-summary .box span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.report-summary .box strong{display:block;margin-top:5px;font-size:18px}
+.report-section{margin:24px 0 0}
+.report-section h3{font-size:16px;margin:0 0 10px;color:var(--accent)}
+.report-table{width:100%;border-collapse:collapse}
+.report-table th,.report-table td{padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:13px}
+.report-table th{width:34%;color:var(--muted);font-weight:700}
+.report-note{padding:12px 14px;border-left:3px solid var(--accent2);background:var(--soft);font-size:13px;line-height:1.5}
+.report-warn{padding:12px 14px;border-left:3px solid #b07a18;background:#fff7e6;font-size:13px;line-height:1.5}
+.report-gold{padding:12px 14px;border:1px solid #e0ca7d;background:#fbf7e9;border-radius:10px;color:#725500;font-weight:800}
+.report-conclusion{font-size:14px;line-height:1.65}
+.report-footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media print{
+ body{background:#fff!important}
+ nav,.sidebar,.topbar,.tabs,.report-actions,.no-print{display:none!important}
+ main,.main,.content,#content{padding:0!important;margin:0!important;max-width:none!important}
+ .report-sheet{border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+ .report-section{break-inside:avoid}
+ @page{size:A4;margin:16mm}
+}
+
+
+/* v2.0 — Relatório Consolidado do Lote */
+.lot-report-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.lot-report-sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow);color:var(--ink)}
+.lot-report-cover{padding-bottom:20px;border-bottom:2px solid var(--accent);margin-bottom:22px}
+.lot-report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.lot-kpi{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.lot-kpi span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.lot-kpi strong{display:block;margin-top:5px;font-size:20px}
+.lot-section{margin-top:24px}.lot-section h3{font-size:16px;margin:0 0 10px;color:var(--accent)}
+.lot-bar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}.lot-bar>span{display:block;height:100%;background:var(--accent2)}
+.lot-subtle{font-size:12px;color:var(--muted)}
+@media print{.lot-report-actions{display:none!important}.lot-report-sheet{border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}}
+
+
+/* v2.1 — Consolidação entre lotes */
+.consol-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.consol-sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow);color:var(--ink)}
+.consol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.consol-kpi{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.consol-kpi span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.consol-kpi strong{display:block;margin-top:5px;font-size:20px}
+.consol-lot-picker{display:grid;gap:8px;margin:12px 0}
+.consol-lot-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.consol-lot-row label{flex:1}.consol-note{font-size:12px;color:var(--muted);line-height:1.45}
+@media print{.consol-actions,.consol-picker-wrap{display:none!important}.consol-sheet{border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}}
+
+
+/* v2.2 — auditoria e relatórios individuais em bloco */
+.batch-report-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.batch-report-cover{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow);margin-bottom:22px}
+.batch-report-item{margin-bottom:22px}
+.version-badge{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+@media print{
+ .batch-report-actions{display:none!important}
+ .batch-report-cover{border:none!important;box-shadow:none!important;border-radius:0!important}
+ .batch-report-item{break-after:page;page-break-after:always}
+ .batch-report-item:last-child{break-after:auto;page-break-after:auto}
+}
+
+
+/* v2.3 — refinamento de experiência sem alteração de lógica */
+.helper{font-size:12px;color:var(--muted);line-height:1.45;margin-top:4px}
+.section-intro{font-size:13px;color:var(--muted);line-height:1.5;margin:-4px 0 14px}
+.status-strip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.status-strip .pill{font-size:12px}
+.empty-state{padding:22px;border:1px dashed var(--line);border-radius:12px;background:var(--soft);color:var(--muted);text-align:center}
+.data-origin{font-size:11px;color:var(--muted);margin-top:3px}
+.stepper .done{opacity:.95}
+.stepper .current{outline:2px solid var(--accent);outline-offset:2px}
+.table-wrap{overflow:auto}
+.table th{position:sticky;top:0;background:var(--panel);z-index:1}
+.btn:focus,.tab:focus,input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);outline-offset:2px}
+.card h2{margin-bottom:6px}
+.report-sheet,.lot-report-sheet,.consol-sheet{max-width:980px;margin-left:auto;margin-right:auto}
+@media(max-width:720px){
+ .report-sheet,.lot-report-sheet,.consol-sheet{padding:18px}
+ .report-title{font-size:24px}
+ .table th,.table td{white-space:nowrap}
+}
+
+
+/* v2.5 — importação em lote de resultados de vistoria externa */
+.inspection-import-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.inspection-import-summary .metric{padding:12px}
+.import-status-ok{font-weight:700;color:var(--ok)}
+.import-status-warn{font-weight:700;color:#8a6411}
+.import-status-bad{font-weight:700;color:#9b3d33}
+
+
+/* v2.6 — backup e restauração da base */
+.backup-panel{display:grid;gap:12px}
+.backup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.backup-file{padding:12px;border:1px dashed var(--line);border-radius:10px;background:var(--soft)}
+.backup-warning{padding:12px 14px;border-left:3px solid #b07a18;background:#fff7e6;font-size:13px;line-height:1.5}
+.backup-ok{padding:12px 14px;border-left:3px solid var(--ok);background:#eef7f1;font-size:13px;line-height:1.5}
+
+
+/* v2.7 — versionamento imutável de relatórios */
+.snapshot-box{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.snapshot-list{display:grid;gap:8px;margin-top:10px}
+.snapshot-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.snapshot-meta{font-size:12px;color:var(--muted)}
+.snapshot-banner{padding:12px 14px;border-left:3px solid var(--accent);background:var(--soft);font-size:13px;line-height:1.5;margin-bottom:14px}
+@media print{.snapshot-box,.snapshot-banner.no-print{display:none!important}}
+
+
+/* v2.8 — Central de Pendências e Divergências */
+.issue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.issue-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--panel)}
+.issue-card span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.issue-card strong{display:block;margin-top:5px;font-size:22px}
+.issue-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.issue-type{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.issue-type.blocking{background:#f8e6e2;color:#8d342c}
+.issue-type.pending{background:#fff3d8;color:#7f5c12}
+.issue-type.divergence{background:#fde9d9;color:#8b4c17}
+.issue-row{cursor:pointer}
+.issue-row:hover td{background:var(--soft)}
+.issue-detail{font-size:12px;color:var(--muted);margin-top:3px}
+
+
+.step.optional{opacity:.72;border-style:dashed}
+
+.btn.danger{border-color:#b42318;color:#b42318;background:#fff}
+.btn.danger:hover{background:#fff1f0}
+.danger-zone{border:1px solid #f0b4ae;background:#fff8f7;border-radius:12px;padding:16px;margin-top:18px}
+.danger-zone h3{color:#8f1d14;margin-top:0}
+
+.rank-section{margin-top:20px}
+.rank-section h2{margin-bottom:6px}
+.rank-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.rank-card{overflow-x:auto}
+.rank-card table{width:100%;border-collapse:collapse;table-layout:auto;min-width:860px}
+.rank-card th,.rank-card td{padding:10px 12px;vertical-align:top;white-space:normal}
+.rank-card th:nth-child(1),.rank-card td:nth-child(1){width:54px;min-width:54px;text-align:center;white-space:nowrap}
+.rank-card th:nth-child(2),.rank-card td:nth-child(2){min-width:220px}
+.rank-card th:nth-child(3),.rank-card td:nth-child(3){min-width:140px}
+.rank-card th:nth-child(4),.rank-card td:nth-child(4){min-width:160px}
+.rank-card th:nth-child(5),.rank-card td:nth-child(5){min-width:120px}
+.final-rank-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.final-rank-card{overflow-x:auto}
+.final-rank-card table{width:100%;border-collapse:collapse;table-layout:auto;min-width:980px}
+.final-rank-card th,.final-rank-card td{padding:10px 12px;vertical-align:top;white-space:normal}
+.final-rank-card th:nth-child(1),.final-rank-card td:nth-child(1){width:54px;min-width:54px;text-align:center;white-space:nowrap}
+.final-rank-card th:nth-child(2),.final-rank-card td:nth-child(2){min-width:220px}
+.final-rank-card th:nth-child(3),.final-rank-card td:nth-child(3){min-width:130px}
+.final-rank-card th:nth-child(4),.final-rank-card td:nth-child(4){min-width:120px}
+.final-rank-card th:nth-child(5),.final-rank-card td:nth-child(5){min-width:130px}
+.final-rank-card th:nth-child(6),.final-rank-card td:nth-child(6){min-width:90px}
+.final-rank-card th:nth-child(7),.final-rank-card td:nth-child(7){min-width:130px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">Análise Patrimonial</div>
+  <div class="brand-sub">Protótipo P0 v2.21 — tela de rankings completa com pré-vistoria e priorização final.</div>
+  <nav class="nav">
+    <button data-nav="dashboard" class="active">Visão geral</button>
+    <button data-nav="lots">Lotes</button>
+    <button data-nav="properties">Imóveis</button>
+    <button data-nav="rankings">Rankings</button>
+    <button data-nav="issues">Pendências</button>
+    <button data-nav="backup">Backup da base</button>
+  </nav>
+</aside>
+<main class="main" id="main"></main>
+</div>
+<div id="modal" class="hidden"></div>
+<script>
+(()=>{
+'use strict';
+const STORAGE='p0_imoveis_metodo_v1_1';
+const nowISO=()=>new Date().toISOString();
+const uid=(p)=>p+'-'+Math.random().toString(36).slice(2,8)+'-'+Date.now().toString(36);
+const esc=(s)=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const brl=(v)=>{if(v===null||v===undefined||v==='')return 'Não informado'; const n=Number(v); return Number.isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Não informado'};
+const fmtDate=(iso)=>{if(!iso)return 'Não informada'; const d=new Date(iso+'T00:00:00'); return isNaN(d)?iso:d.toLocaleDateString('pt-BR')};
+const normalize=(s)=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function detectGoldSafeBootstrap(p){const t=p.territorialStatus||'unknown'; if(t!=='urban')return false; const yrs=Object.entries(p.fiscal?.years||{}).map(([y,s])=>[Number(y),s]).filter(([y])=>Number.isFinite(y)).sort((a,b)=>a[0]-b[0]); let current=0; for(let i=yrs.length-1;i>=0;i--){const [y,status]=yrs[i]; if(status!=='unpaid')break; if(i<yrs.length-1&&yrs[i+1][0]!==y+1)break; current++} const i=p.inspection||{};const exact=Number(i.durationYears);const temporal=Number.isFinite(exact)&&i.durationYears!==null&&i.durationYears!==''?exact>5:i.duration==='gt5'; return i.result==='nao_ocupado'&&temporal&&['documented','corroborated'].includes(i.support)&&current>=6}
+const emptyDB=()=>({version:'P0-2.21',lots:[],properties:[],events:[],reportSnapshots:[],settings:{createdAt:nowISO()}});
+let DB=load(); DB.version='P0-2.21'; DB.properties.forEach(p=>{
+ p.triage=p.triage||{};
+ if(!p.triage.category){const c=categoryFromPropertyType(p.propertyType);if(c)p.triage.category=c;}
+ if((!p.street||!p.addressNumber)&&p.address){
+   const pa=splitImportedAddress(p.address,p.addressNumber||'',p.addressComplement||'');
+   if(!p.street)p.street=pa.street;
+   if(!p.addressNumber)p.addressNumber=pa.number;
+   if(!p.addressComplement)p.addressComplement=pa.complement;
+   p.address=pa.address||p.address;
+ }
+}); save(); DB.settings=DB.settings||{}; DB.settings.fipezapReferences=Array.isArray(DB.settings.fipezapReferences)?DB.settings.fipezapReferences:[]; DB.reportSnapshots=Array.isArray(DB.reportSnapshots)?DB.reportSnapshots:[]; DB.properties.forEach(p=>{if(!p.territorialStatus)p.territorialStatus='unknown'; p.sources=p.sources||{}; if(!p.sources.territorialStatus)p.sources.territorialStatus='NÃO INFORMADO'; p.gold=detectGoldSafeBootstrap(p)}); save(); let view='dashboard'; let currentPropertyId=null; let currentPropertyTab='cadastro'; let currentReturnLotId=null;
+function load(){try{const r=localStorage.getItem(STORAGE);return r?Object.assign(emptyDB(),JSON.parse(r)):emptyDB()}catch(e){return emptyDB()}}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(DB));}
+function event(propertyId,type,detail){DB.events.push({id:uid('EV'),propertyId,type,detail,at:nowISO()});save();}
+function propertyById(id){return DB.properties.find(p=>p.id===id)}
+function lotById(id){return DB.lots.find(l=>l.id===id)}
+function lotProps(lotId){return DB.properties.filter(p=>p.lotIds.includes(lotId))}
+function nextPropertyCode(){const nums=DB.properties.map(p=>Number((p.code||'').replace(/\D/g,''))||0);return 'IM-'+String(Math.max(0,...nums)+1).padStart(6,'0')}
+function territorialStatus(p){return p.territorialStatus||'unknown'}
+function territorialLabel(v){return v==='urban'?'Urbano':v==='rural'?'Rural — fora do escopo municipal':'A verificar'}
+function inMunicipalScope(p){return territorialStatus(p)==='urban'}
+function territorialPill(p){const v=territorialStatus(p);return v==='urban'?'<span class="pill ok">Urbano</span>':v==='rural'?'<span class="pill bad">Rural — fora do escopo</span>':'<span class="pill warn">Natureza territorial pendente</span>'}
+function dataStatus(p){
+ if(territorialStatus(p)==='rural')return 'Fora do escopo — imóvel rural';
+ if(territorialStatus(p)!=='urban')return 'Natureza territorial pendente';
+ if(!p.fiscal||!p.fiscal.years||!Object.keys(p.fiscal.years).length)return 'Fiscal pendente';
+ if(!p.triage||!p.triage.category)return 'Triagem pendente';
+ if(!p.inspection||!p.inspection.result)return 'Aguardando vistoria';
+ if(p.inspection.result==='nao_ocupado')return p.gold?'Ouro':'Não ocupado';
+ if(p.inspection.result==='ocupado')return 'Ocupado';
+ if(p.inspection.result==='uso_ocasional')return 'Uso ocasional';
+ return 'Inconclusivo';
+}
+function fiscalAnalysis(p){
+ const entries=Object.entries(p.fiscal?.years||{}).map(([y,s])=>[Number(y),s]).filter(([y])=>Number.isFinite(y)).sort((a,b)=>a[0]-b[0]);
+ if(!entries.length)return {known:false,label:'Não analisado',band:'—',currentStreak:0,maxStreak:0,resumption:false,regularized:false,score:null};
+ const hasKnown=entries.some(([,s])=>s==='paid'||s==='unpaid');
+ if(!hasKnown)return {known:false,label:'Informação insuficiente',band:'—',currentStreak:0,maxStreak:0,resumption:false,regularized:false,score:null};
+ let max=0,run=0,prevYear=null,hadUnpaid=false,resumption=false;
+ for(const [y,status] of entries){
+   const consecutive=prevYear!==null && y===prevYear+1;
+   if(status==='unpaid'){
+     run=consecutive?run+1:1;
+     hadUnpaid=true;
+     max=Math.max(max,run);
+   }else{
+     if(status==='paid'&&hadUnpaid)resumption=true;
+     run=0;
+   }
+   prevYear=y;
+ }
+ let current=0;
+ for(let i=entries.length-1;i>=0;i--){
+   const [y,status]=entries[i];
+   if(status!=='unpaid')break;
+   if(i<entries.length-1 && entries[i+1][0]!==y+1)break;
+   current++;
+ }
+ const latestKnown=[...entries].reverse().find(([,s])=>s==='paid'||s==='unpaid');
+ const latest=latestKnown?.[1];
+ const regularized=latest==='paid'&&hadUnpaid;
+ let band='Reduzido',score=20;
+ const basis=current>0?current:max;
+ if(basis>=6){band=regularized?'Intermediário':'Muito forte';score=regularized?58:96}
+ else if(basis>=4){band=regularized?'Intermediário':'Forte';score=regularized?48:80}
+ else if(basis>=2){band=regularized?'Reduzido':'Intermediário';score=regularized?32:60}
+ else {band='Reduzido';score=30}
+ const label=current>0?`Inadimplência atual por ${current} exercício(s) consecutivo(s)`:regularized?`Histórico de inadimplência com retomada posterior`:'Sem inadimplência atual identificada';
+ return {known:true,label,band,currentStreak:current,maxStreak:max,resumption,regularized,score,latest};
+}
+function signalsAnalysis(p){
+ const t=p.triage||{}; const vals=['complaints','records','degradation'].map(k=>t[k]);
+ const researched=vals.filter(v=>v&&v!=='unsearched').length;
+ if(!researched)return {label:'Não pesquisado',researched:0,positive:0,severityRank:0,provisional:true};
+ const positive=vals.filter(v=>v==='yes').length;
+ const severityRank=t.severity==='high'?3:t.severity==='medium'?2:t.severity==='low'?1:0;
+ const label=positive>=3?'Fortes':positive===2?'Moderados':positive===1?'Leves':'Sem reforço';
+ return {label,researched,positive,severityRank,provisional:researched<3};
+}
+function preScore(p){
+ const f=fiscalAnalysis(p),sg=signalsAnalysis(p);
+ if(!f.known)return null;
+ return {fiscalCurrent:f.currentStreak,fiscalHistorical:f.maxStreak,fiscalRegularized:!!f.regularized,signalsPositive:sg.positive,signalsSeverity:sg.severityRank,provisional:!!sg.provisional};
+}
+function ipaFiscalComponent(p){
+ const f=fiscalAnalysis(p);
+ if(!f.known)return {points:null,max:45,label:'Não apurado',detail:'Histórico fiscal insuficiente'};
+ let points=0,detail='';
+ if(f.currentStreak>=6){points=45;detail=`${f.currentStreak} exercícios consecutivos de inadimplência atual`}
+ else if(f.currentStreak>=4){points=36;detail=`${f.currentStreak} exercícios consecutivos de inadimplência atual`}
+ else if(f.currentStreak>=2){points=27;detail=`${f.currentStreak} exercícios consecutivos de inadimplência atual`}
+ else if(f.currentStreak===1){points=18;detail='1 exercício de inadimplência atual'}
+ else if(f.maxStreak>=6){points=27;detail=`histórico de ${f.maxStreak} exercícios inadimplidos com retomada posterior`}
+ else if(f.maxStreak>=4){points=22;detail=`histórico de ${f.maxStreak} exercícios inadimplidos com retomada posterior`}
+ else if(f.maxStreak>=2){points=14;detail=`histórico de ${f.maxStreak} exercícios inadimplidos com retomada posterior`}
+ else if(f.maxStreak===1){points=8;detail='histórico pontual de inadimplemento com situação atual regular'}
+ else {points=0;detail='nenhum inadimplemento relevante identificado'}
+ return {points,max:45,label:points>=40?'Muito forte':points>=30?'Forte':points>=18?'Intermediário':'Reduzido',detail};
+}
+function ipaVacancyComponent(p){
+ const i=p.inspection||{};
+ if(i.result!=='nao_ocupado')return {points:null,max:45,label:'Não aplicável',detail:'Não ocupação não constatada'};
+ const code=vacancyDurationCode(p),exact=vacancyYearsExact(p);
+ const base={unknown:10,lt1:16,gt1:25,gt3:35,gt5:45}[code]??10;
+ let factor=1;
+ if(code!=='unknown')factor=i.support==='documented'?1:(i.support==='corroborated'?0.95:(i.support==='indicative'?0.70:0.60));
+ let points=Math.round(base*factor);
+ if(code==='gt5'&&['documented','corroborated'].includes(i.support))points=45;
+ const detail=`${exact!==null?`${exact} ano(s) apurado(s)`:durationLabel(code)} · ${supportLabel(i.support)}`;
+ return {points,max:45,label:points>=40?'Muito forte':points>=30?'Forte':points>=20?'Intermediário':'Reduzido',detail};
+}
+function ipaNotificationComponent(p){
+ const n=p.ipa?.notification||{};
+ if(!n.status||n.status==='unsearched')return {points:0,max:4,label:'Não pesquisado',pending:true,detail:'Informação complementar pendente'};
+ if(n.status==='none')return {points:0,max:4,label:'Sem reforço',pending:false,detail:'Pesquisa realizada sem notificação localizada'};
+ let points=0;
+ if(n.outcome==='inert')points=n.science==='yes'?4:n.science==='no'?2:3;
+ else if(n.outcome==='action')points=1;
+ else if(n.outcome==='regularized')points=0;
+ else points=n.science==='yes'?2:1;
+ return {points,max:4,label:points>=4?'Reforço máximo':points>=2?'Reforço relevante':points===1?'Reforço leve':'Sem reforço',pending:false,detail:notificationSummary(n).replace(/<[^>]+>/g,'')};
+}
+function ipaAdministrativeComponent(p){
+ const t=p.triage||{};
+ const vals=[t.complaints,t.records,t.degradation];
+ const researched=vals.filter(v=>v&&v!=='unsearched').length;
+ if(!researched)return {points:0,max:3,label:'Não pesquisado',pending:true,detail:'Registros administrativos não pesquisados'};
+ const yes=vals.filter(v=>v==='yes').length;
+ let points=0;
+ if(yes>=3)points=3;
+ else if(yes>=2)points=t.severity==='high'?3:2;
+ else if(yes===1)points=t.severity==='high'?2:1;
+ return {points,max:3,label:points>=3?'Reforço máximo':points===2?'Reforço relevante':points===1?'Reforço leve':'Sem reforço',pending:false,detail:`${yes} categoria(s) com registro positivo; gravidade ${severityLabel(t.severity).toLowerCase()}`};
+}
+function ipaServicesComponent(p){
+ const sv=p.ipa?.services||{};
+ const vals=[sv.water,sv.energy].filter(Boolean);
+ const pending=!vals.length||vals.some(v=>v==='unsearched'||v==='unavailable');
+ const regular=vals.some(v=>v==='regular');
+ if(regular)return {points:0,max:3,label:'Divergência',pending:false,divergence:true,detail:servicesSummary(sv).replace(/<[^>]+>/g,'')};
+ const strong=vals.filter(v=>v==='inactive'||v==='none').length;
+ const reduced=vals.filter(v=>v==='reduced').length;
+ let points=0;
+ if(strong>=2)points=3;
+ else if(strong===1)points=2;
+ else if(reduced>=1)points=1;
+ return {points,max:3,label:points>=3?'Reforço máximo':points===2?'Reforço relevante':points===1?'Reforço leve':pending?'Não pesquisado':'Sem reforço',pending,divergence:false,detail:vals.length?servicesSummary(sv).replace(/<[^>]+>/g,''):'Informação complementar pendente'};
+}
+function computeIPA(p){
+ if(!inMunicipalScope(p)||p.inspection?.result!=='nao_ocupado')return null;
+ const fiscal=ipaFiscalComponent(p),vacancy=ipaVacancyComponent(p),notification=ipaNotificationComponent(p),administrative=ipaAdministrativeComponent(p),services=ipaServicesComponent(p);
+ if(fiscal.points===null||vacancy.points===null)return {score:null,band:'Pendente',components:{fiscal,vacancy,notification,administrative,services},pending:['núcleo do IPA'],divergences:[]};
+ const score=Math.max(0,Math.min(100,fiscal.points+vacancy.points+notification.points+administrative.points+services.points));
+ const band=score>=90?'Robustez muito alta':score>=75?'Robustez alta':score>=55?'Robustez intermediária':'Robustez reduzida';
+ const pending=[]; if(notification.pending)pending.push('notificações'); if(administrative.pending)pending.push('histórico administrativo'); if(services.pending)pending.push('serviços essenciais');
+ const divergences=[]; if(services.divergence)divergences.push('consumo regular de serviço essencial em possível tensão com a não ocupação constatada');
+ return {score,band,components:{fiscal,vacancy,notification,administrative,services},pending,divergences,engine:'IPA-1.0'};
+}
+
+function num(v){const n=Number(v);return Number.isFinite(n)?n:null}
+function economicData(p){p.economic=p.economic||{};p.economic.mve=p.economic.mve||{};p.economic.technicalEvaluations=p.economic.technicalEvaluations||[];p.economic.otherValues=p.economic.otherValues||[];return p.economic}
+
+function mveCompatibleSegment(p){
+ const t=normalize(p?.propertyType||'');
+ if(t.includes('apart')||t.includes('unidade condominial')||t.includes('residencial vertical'))return 'residencial_apartamento';
+ return '';
+}
+function mveSegmentLabel(v){return v==='residencial_apartamento'?'Venda residencial — apartamentos prontos':v==='comercial_sala'?'Venda comercial — salas/conjuntos comerciais':'Tipologia não compatível'}
+function mveDefaultArea(p){
+ const seg=mveCompatibleSegment(p);
+ if(seg==='residencial_apartamento'||seg==='comercial_sala')return {value:num(p.builtArea),label:'Área construída/privativa do cadastro'};
+ return {value:null,label:'Área cadastral compatível não identificada'};
+}
+function mveArea(p,m){return m.useOtherArea===true?{value:num(m.manualArea),label:'Outra área informada especificamente para o MVE'}:mveDefaultArea(p)}
+function fipezapRefs(){DB.settings=DB.settings||{};DB.settings.fipezapReferences=Array.isArray(DB.settings.fipezapReferences)?DB.settings.fipezapReferences:[];return DB.settings.fipezapReferences}
+function fipezapReferenceFor(p){
+ const city=normalize(p?.city||''),uf=normalize(p?.state||''),seg=mveCompatibleSegment(p);
+ if(!city||!uf||!seg)return null;
+ const refs=fipezapRefs().filter(r=>normalize(r.city)===city&&normalize(r.state)===uf&&r.segment===seg&&num(r.valuePerM2)>0);
+ const cityRef=refs.filter(r=>r.scope==='municipio'||!String(r.neighborhood||'').trim()).sort((a,b)=>String(b.dateBase||'').localeCompare(String(a.dateBase||'')))[0];
+ if(cityRef)return {...cityRef,scope:'municipio',scopeLabel:`Município — ${p.city}/${p.state}`};
+ return null;
+}
+function mveResult(p){
+ const e=economicData(p),m=e.mve||{},area=mveArea(p,m),seg=mveCompatibleSegment(p);
+ if(!p.city||!p.state)return {available:false,reason:'Informe cidade/município e UF para localizar a referência FIPEZAP municipal.'};
+ if(!seg)return {available:false,reason:'Não há referência FIPEZAP automática compatível para esta tipologia na configuração atual do MVE. Utilize avaliação técnica ou outro valor documentado; o imóvel continua normalmente nas demais etapas do método.'};
+ const ref=fipezapReferenceFor(p);
+ if(!ref)return {available:false,reason:`Nenhuma referência FIPEZAP compatível foi carregada para ${p.neighborhood}, ${p.city}/${p.state}.`};
+ if(!area.value||area.value<=0)return {available:false,reason:m.useOtherArea?'Informe a outra área utilizada.':'A área construída/privativa do cadastro é necessária para esta referência FIPEZAP.'};
+ const base=area.value*num(ref.valuePerM2),adjustment=num(m.adjustmentPct)||0,central=Math.max(0,base*(1+adjustment/100));
+ return {available:true,area,ref:num(ref.valuePerM2),base,central,adjustmentPct:adjustment,adjustmentReason:m.adjustmentReason||'',source:'FIPEZAP',sourceDetail:ref.source||'Índice FIPEZAP',scope:ref.scope,scopeLabel:ref.scopeLabel,dateBase:ref.dateBase||'',segment:seg,segmentLabel:mveSegmentLabel(seg),referenceId:ref.id||'',notes:m.notes||''};
+}
+
+function sourceTypeLabel(v){return v==='transaction'?'Transações locais':v==='listing'?'Preços anunciados':v==='index'?'Índice publicado':v==='technical'?'Base técnica':v==='other'?'Outra':'Não informada'}
+function adoptedEconomicValue(p){
+ const e=economicData(p),sel=e.adoptedSource||'';
+ if(sel==='venal'&&num(p.venalValue)!==null)return {value:num(p.venalValue),label:'Valor venal',dateBase:e.venalDateBase||''};
+ if(sel==='mve'){const r=mveResult(p);if(r.available)return {value:r.central,label:'Estimativa FIPEZAP do sistema',dateBase:r.dateBase||''}}
+ if(sel.startsWith('tech:')){const id=sel.slice(5),x=e.technicalEvaluations.find(v=>v.id===id);if(x&&num(x.value)!==null)return {value:num(x.value),label:'Avaliação técnica',dateBase:x.dateBase||''}}
+ if(sel.startsWith('other:')){const id=sel.slice(6),x=e.otherValues.find(v=>v.id===id);if(x&&num(x.value)!==null)return {value:num(x.value),label:x.nature||'Outro valor documentado',dateBase:x.dateBase||''}}
+ return null;
+}
+function suggestedEconomicSource(p){
+ const e=economicData(p),tech=[...e.technicalEvaluations].filter(x=>num(x.value)!==null).sort((a,b)=>String(b.dateBase||'').localeCompare(String(a.dateBase||'')));
+ if(tech.length)return 'tech:'+tech[0].id;
+ const r=mveResult(p);if(r.available&&['high','medium'].includes(r.confidence))return 'mve';
+ if(e.otherValues.some(x=>num(x.value)!==null)){const x=[...e.otherValues].filter(x=>num(x.value)!==null).sort((a,b)=>String(b.dateBase||'').localeCompare(String(a.dateBase||'')))[0];return 'other:'+x.id}
+ if(num(p.venalValue)!==null)return 'venal';
+ return '';
+}
+function economicReady(p){return !!adoptedEconomicValue(p)}
+
+function ipeResult(p){
+ if(!inMunicipalScope(p))return {available:false,reason:'Imóvel fora do escopo municipal.'};
+ const ad=adoptedEconomicValue(p);
+ if(!ad)return {available:false,reason:'Valor econômico adotado ainda não definido.'};
+ return {available:true,value:ad.value,label:ad.label,dateBase:ad.dateBase||'',engine:'ECON-2.9'};
+}
+function ipeHTML(p){
+ const r=ipeResult(p);
+ if(!r.available)return `<div class="ipe-card"><div class="ipe-label">Análise econômica</div><div style="margin-top:8px;font-weight:700">Valor econômico ainda não adotado</div><div class="ipe-note">${esc(r.reason)}</div></div>`;
+ return `<div class="ipe-card"><div class="ipe-head"><div><div class="ipe-label">Análise econômica</div><div style="font-size:28px;font-weight:800;color:var(--accent);margin-top:4px">${brl(r.value)}</div></div></div><div class="ipe-memory"><div class="ipe-memory-row"><span>Valor econômico adotado</span><strong>${brl(r.value)}</strong></div><div class="ipe-memory-row"><span>Fonte adotada</span><strong>${esc(r.label)}</strong></div>${r.dateBase?`<div class="ipe-memory-row"><span>Data-base</span><strong>${fmtDate(r.dateBase)}</strong></div>`:''}</div><div class="ipe-note">A dimensão econômica é apresentada pelo valor adotado e sua memória de origem. Não há score econômico autônomo.</div></div>`;
+}
+
+function vacancyYearsExact(p){
+ const y=num(p?.inspection?.durationYears);
+ return y!==null&&y>=0?y:null;
+}
+function vacancyDurationCode(p){
+ const exact=vacancyYearsExact(p);
+ if(exact!==null){
+  if(exact>5)return 'gt5';
+  if(exact>3)return 'gt3';
+  if(exact>1)return 'gt1';
+  return 'lt1';
+ }
+ return p?.inspection?.duration||'unknown';
+}
+function vacancyDurationRank(p){
+ const exact=vacancyYearsExact(p);
+ if(exact!==null)return exact;
+ const code=vacancyDurationCode(p);
+ return code==='gt5'?5.000001:code==='gt3'?3.000001:code==='gt1'?1.000001:code==='lt1'?0.5:-1;
+}
+function longFiscal(p){const f=fiscalAnalysis(p); return f.currentStreak>=6}
+function longVacancy(p){
+ const i=p.inspection||{},years=vacancyYearsExact(p);
+ const temporal=years!==null?years>5:i.duration==='gt5';
+ return i.result==='nao_ocupado'&&temporal&&['documented','corroborated'].includes(i.support);
+}
+
+/* ===== v2.9 — priorização final pós-auditoria ===== */
+function iviIPA(p){const r=computeIPA(p);return r&&r.score!=null?Number(r.score):null}
+function iviIPABandRank(p){const x=iviIPA(p);if(x===null)return 0;if(x>=90)return 4;if(x>=75)return 3;if(x>=55)return 2;return x>=1?1:0}
+function iviIPABandLabel(p){const n=iviIPABandRank(p);return n===4?'Robustez muito alta':n===3?'Robustez alta':n===2?'Robustez intermediária':n===1?'Robustez reduzida':'Sem IPA consolidado'}
+function iviAdoptedValueNullable(p){const ad=adoptedEconomicValue(p);return ad&&Number.isFinite(Number(ad.value))?Number(ad.value):null}
+function iviAdoptedValue(p){const v=iviAdoptedValueNullable(p);return v===null?0:v}
+function iviEligible(p){return !!(p&&inMunicipalScope(p)&&p.inspection?.result==='nao_ocupado'&&iviIPA(p)!==null)}
+function compareEconomicIfKnown(a,b){
+ const va=iviAdoptedValueNullable(a),vb=iviAdoptedValueNullable(b);
+ if(va===null||vb===null)return 0;
+ return vb-va;
+}
+function iviComparator(a,b){
+ const ga=!!detectGold(a),gb=!!detectGold(b);
+ if(ga!==gb)return ga?-1:1;
+ if(ga&&gb){
+  const fa=fiscalAnalysis(a).currentStreak,fb=fiscalAnalysis(b).currentStreak;
+  if(fa!==fb)return fb-fa;
+  const va=vacancyDurationRank(a),vb=vacancyDurationRank(b);
+  if(va!==vb)return vb-va;
+  const eco=compareEconomicIfKnown(a,b);
+  if(eco!==0)return eco;
+  return 0;
+ }
+ const ia=iviIPA(a),ib=iviIPA(b);
+ if(ia!==ib)return ib-ia;
+ const eco=compareEconomicIfKnown(a,b);
+ if(eco!==0)return eco;
+ return 0;
+}
+function iviRankedForLot(lotId){return lotProps(lotId).filter(iviEligible).sort(iviComparator)}
+function iviPositionInLot(p,lotId){
+ const lid=lotId||p?.lotIds?.[0];if(!lid||!iviEligible(p))return null;
+ const arr=iviRankedForLot(lid),idx=arr.findIndex(x=>x.id===p.id);if(idx<0)return null;
+ const tied=(idx>0&&iviComparator(arr[idx-1],arr[idx])===0)||(idx<arr.length-1&&iviComparator(arr[idx],arr[idx+1])===0);
+ return {position:idx+1,total:arr.length,lotId:lid,tied};
+}
+function iviResult(p,lotId){
+ if(!iviEligible(p))return {available:false,reason:'O imóvel não integra a priorização final nas condições atuais.'};
+ const pos=iviPositionInLot(p,lotId),gold=!!detectGold(p);
+ return {available:true,gold,band:gold?'Ouro':iviIPABandLabel(p),ipa:iviIPA(p),value:iviAdoptedValueNullable(p),fiscalYears:fiscalAnalysis(p).currentStreak,vacancyYears:vacancyYearsExact(p),vacancyDuration:vacancyDurationCode(p),position:pos?.position||null,total:pos?.total||null,tied:!!pos?.tied,lotId:pos?.lotId||lotId||p.lotIds?.[0]||null};
+}
+function iviRuleText(p){return detectGold(p)?'Ouro → maior inadimplência fiscal contínua → maior não ocupação → valor conhecido':'Ouro primeiro → IPA exato → valor conhecido em caso de IPA igual'}
+function iviHTML(p,lotId){
+ const r=iviResult(p,lotId);
+ if(!r.available)return `<div class="ivi-card"><div class="ivi-title">Priorização final</div><div style="margin-top:8px;font-weight:700">Sem posição na priorização final</div><div class="ivi-note">${esc(r.reason)}</div></div>`;
+ const pos=r.position?`#${r.position}${r.tied?' — empate metodológico':''}`:'—';
+ return `<div class="ivi-card"><div class="ivi-head"><div><div class="ivi-title">Priorização sugerida pelo método</div><div class="ivi-position">${pos}${r.total?` de ${r.total}`:''}</div></div><div class="ivi-class ${r.gold?'gold':''}">${r.gold?'⭐ Ouro':esc(r.band)}</div></div><div class="ivi-memory"><div class="ivi-row"><span>IPA</span><strong>${r.ipa}/100</strong></div>${r.gold?`<div class="ivi-row"><span>Inadimplência fiscal contínua</span><strong>${r.fiscalYears} exercício(s)</strong></div><div class="ivi-row"><span>Não ocupação</span><strong>${r.vacancyYears!==null?`${r.vacancyYears} ano(s) apurado(s)`:durationLabel(r.vacancyDuration)}</strong></div>`:''}<div class="ivi-row"><span>Valor econômico adotado</span><strong>${r.value!==null?brl(r.value):'Não definido'}</strong></div><div class="ivi-row"><span>Regra de ordenação</span><strong>${esc(iviRuleText(p))}</strong></div></div><div class="ivi-disclaimer">A posição é recomendação técnica, opinativa e não vinculante. Valor econômico desconhecido não é tratado como zero e a decisão administrativa posterior não integra o sistema.</div></div>`;
+}
+function iviRankingHTML(lotId){
+ const eligible=lotProps(lotId).filter(iviEligible);
+ if(!eligible.length)return `<div class="empty">Nenhum imóvel com IPA consolidado integra a priorização final deste lote.</div>`;
+ const groups=['P1','P3','P2'];
+ return `<div class="final-ranking-groups">${groups.map(cat=>{
+   const arr=eligible.filter(p=>(p.triage?.category||categoryFromPropertyType(p.propertyType))===cat).sort(iviComparator);
+   const title=cat==='P1'?'Casas em via pública':cat==='P3'?'Apartamentos / unidades condominiais':'Não residenciais';
+   if(!arr.length)return `<div class="card" style="margin-bottom:14px"><h3>${title}</h3><div class="empty">Nenhum imóvel desta categoria com IPA consolidado.</div></div>`;
+   return `<div class="card" style="margin-bottom:14px"><h3>${title}</h3><table><thead><tr><th>#</th><th>Imóvel</th><th>Classe</th><th>Fiscal atual</th><th>Não ocupação</th><th>IPA</th><th>Valor adotado</th></tr></thead><tbody>${arr.map((p,i)=>{const val=iviAdoptedValueNullable(p),tie=(i>0&&iviComparator(arr[i-1],p)===0)||(i<arr.length-1&&iviComparator(p,arr[i+1])===0);return `<tr class="${detectGold(p)?'goldrow':''}" data-ivi-p="${p.id}"><td class="ranknum">#${i+1}${tie?' =':''}</td><td><strong>${esc(p.code)}</strong><div class="muted">${esc(p.address||'Endereço não informado')}</div></td><td>${detectGold(p)?'⭐ Ouro':esc(iviIPABandLabel(p))}</td><td>${fiscalAnalysis(p).currentStreak} exercício(s)</td><td>${p.inspection?.result==='nao_ocupado'?(vacancyYearsExact(p)!==null?`${vacancyYearsExact(p)} ano(s)`:durationLabel(vacancyDurationCode(p))):'—'}</td><td>${iviIPA(p)}/100</td><td>${val!==null?brl(val):'Não definido'}</td></tr>`}).join('')}</tbody></table></div>`;
+ }).join('')}<div class="ivi-disclaimer">Os três universos operacionais não competem entre si. Dentro de cada categoria: todos os Ouro precedem os não Ouro; entre Ouro, maior inadimplência fiscal contínua precede, depois maior duração da não ocupação e valor econômico conhecido; entre não Ouro, maior IPA exato precede e, em IPA igual, o valor conhecido desempata.</div></div>`;
+}
+
+function detectGold(p){return !!(inMunicipalScope(p) && p.inspection?.result==='nao_ocupado' && longVacancy(p) && longFiscal(p));}
+function recalc(p){p.gold=detectGold(p);p.updatedAt=nowISO();save()}
+function rankingFor(cat,lotId){return DB.properties.filter(p=>(!lotId||p.lotIds.includes(lotId))&&inMunicipalScope(p)&&(p.triage?.category||categoryFromPropertyType(p.propertyType))===cat).map(p=>({p,ps:preScore(p),fa:fiscalAnalysis(p),sa:signalsAnalysis(p)})).sort((a,b)=>{
+  if(a.fa.known!==b.fa.known)return a.fa.known?-1:1;
+  if(b.fa.currentStreak!==a.fa.currentStreak)return b.fa.currentStreak-a.fa.currentStreak;
+  if(a.fa.currentStreak===0&&b.fa.currentStreak===0&&b.fa.maxStreak!==a.fa.maxStreak)return b.fa.maxStreak-a.fa.maxStreak;
+  if((b.sa.positive||0)!==(a.sa.positive||0))return (b.sa.positive||0)-(a.sa.positive||0);
+  if((b.sa.severityRank||0)!==(a.sa.severityRank||0))return (b.sa.severityRank||0)-(a.sa.severityRank||0);
+  return a.p.code.localeCompare(b.p.code);
+ })}
+
+/* ===== v2.6 — Backup e restauração integral da base ===== */
+function backupFilename(){
+ const d=new Date(),pad=n=>String(n).padStart(2,'0');
+ return `backup_imoveis_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}.json`;
+}
+function backupPayload(){return {app:'P0_IMOVEIS_METODO',exportedAt:nowISO(),engine:DB.version||'P0-2.21',storageKey:STORAGE,data:DB}}
+function downloadBackup(){
+ const blob=new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=backupFilename();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function validateBackupObject(obj){
+ if(!obj||typeof obj!=='object')return {ok:false,error:'Arquivo inválido.'};
+ const data=obj.data&&typeof obj.data==='object'?obj.data:obj;
+ if(!Array.isArray(data.lots)||!Array.isArray(data.properties)||!Array.isArray(data.events))return {ok:false,error:'O arquivo não contém a estrutura esperada de lotes, imóveis e histórico.'};
+ const pids=new Set();
+ for(const p of data.properties){
+  if(!p||typeof p!=='object'||!p.id)return {ok:false,error:'Há imóvel sem identificador interno válido.'};
+  if(pids.has(p.id))return {ok:false,error:'O backup contém imóveis duplicados pelo identificador interno.'};
+  pids.add(p.id);
+ }
+ const lids=new Set(data.lots.filter(Boolean).map(l=>l.id));
+ for(const p of data.properties)for(const lid of (p.lotIds||[]))if(!lids.has(lid))return {ok:false,error:`O imóvel ${p.code||p.id} referencia lote inexistente.`};
+ return {ok:true,data};
+}
+function restoreBackupObject(obj){
+ const v=validateBackupObject(obj);if(!v.ok)return v;
+ const restored=Object.assign(emptyDB(),v.data);
+ restored.version='P0-2.21';restored.properties=restored.properties||[];restored.lots=restored.lots||[];restored.events=restored.events||[];restored.reportSnapshots=Array.isArray(restored.reportSnapshots)?restored.reportSnapshots:[];restored.settings=restored.settings||{};restored.settings.fipezapReferences=Array.isArray(restored.settings.fipezapReferences)?restored.settings.fipezapReferences:[];
+ restored.properties.forEach(p=>{
+  p.sources=p.sources||{};p.triage=p.triage||{};if(!p.triage.category){const autoCat=categoryFromPropertyType(p.propertyType);if(autoCat)p.triage.category=autoCat;}if((!p.street||!p.addressNumber)&&p.address){const pa=splitImportedAddress(p.address,p.addressNumber||'',p.addressComplement||'');if(!p.street)p.street=pa.street;if(!p.addressNumber)p.addressNumber=pa.number;if(!p.addressComplement)p.addressComplement=pa.complement;p.address=pa.address||p.address;}p.inspection=p.inspection||{};p.fiscal=p.fiscal||{years:{}};p.fiscal.years=p.fiscal.years||{};
+  if(!p.territorialStatus)p.territorialStatus='unknown';
+  if(!p.sources.territorialStatus)p.sources.territorialStatus='NÃO INFORMADO';
+  recalc(p);
+ });
+ DB=restored;save();currentPropertyId=null;currentPropertyTab='cadastro';currentReturnLotId=null;view='dashboard';
+ return {ok:true};
+}
+
+function clearLocalDatabase(){
+ const ok1=confirm('ATENÇÃO: esta ação apagará todos os lotes, imóveis, históricos, relatórios e referências locais deste protótipo neste navegador. Deseja continuar?');
+ if(!ok1)return {ok:false,cancelled:true};
+ const typed=prompt('Confirmação final: digite APAGAR para zerar a base.');
+ if(normalize(typed)!=='apagar')return {ok:false,cancelled:true};
+ try{
+   const keys=[];
+   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k===STORAGE||k.startsWith('p0_imoveis_metodo_')))keys.push(k)}
+   keys.forEach(k=>localStorage.removeItem(k));
+   DB=emptyDB();
+   DB.version='P0-2.21';
+   DB.settings=DB.settings||{};
+   DB.settings.fipezapReferences=[];
+   DB.reportSnapshots=[];
+   currentPropertyId=null;
+   currentPropertyTab='cadastro';
+   currentReturnLotId=null;
+   view='dashboard';
+   save();
+   const persisted=JSON.parse(localStorage.getItem(STORAGE)||'{}');
+   const verified=Array.isArray(persisted.lots)&&persisted.lots.length===0&&Array.isArray(persisted.properties)&&persisted.properties.length===0&&Array.isArray(persisted.events)&&persisted.events.length===0;
+   return {ok:verified,removedKeys:keys.length,lots:DB.lots.length,properties:DB.properties.length,events:DB.events.length};
+ }catch(err){
+   return {ok:false,error:String(err?.message||err)};
+ }
+}
+
+function renderBackup(el){
+ el.innerHTML=`<div class="topline"><div><h1>Backup da base</h1><p>Exporte uma cópia integral dos lotes, imóveis, análises e históricos armazenados neste navegador.</p></div></div>
+ <div class="card backup-panel"><h2>Segurança dos dados locais</h2>
+ <div class="backup-warning"><strong>Importante.</strong> Este protótipo armazena os dados localmente no navegador. Faça backup periodicamente e antes de trocar de computador, navegador ou limpar dados locais.</div>
+ <div class="backup-actions"><button class="btn primary" id="exportBackup">Exportar backup completo</button></div>
+ <div class="kvs"><div>Versão atual do motor</div><div><strong>${esc(DB.version||'')}</strong></div><div>Lotes</div><div>${DB.lots.length}</div><div>Imóveis únicos</div><div>${DB.properties.length}</div><div>Eventos históricos</div><div>${DB.events.length}</div></div></div>
+ <div class="card backup-panel" style="margin-top:16px"><h2>Restaurar backup</h2>
+ <div class="backup-warning">A restauração <strong>substitui integralmente</strong> a base atualmente armazenada neste navegador. O arquivo é validado antes da substituição.</div>
+ <div class="backup-file"><label><strong>Arquivo JSON de backup</strong></label><input id="backupFile" type="file" accept=".json,application/json" style="margin-top:8px"></div><div id="backupPreview"></div></div><div class="danger-zone"><h3>Área administrativa — zerar base local</h3><p>Use apenas para testes ou reinicialização deliberada. Estado atual: <strong>${DB.lots.length} lote(s) e ${DB.properties.length} imóvel(is)</strong>. A operação exige duas confirmações e, ao final, verifica se a base persistida ficou efetivamente vazia.</p><button class="btn danger" id="clearLocalDB">ZERAR toda a base local</button></div>`;
+ document.getElementById('exportBackup').onclick=downloadBackup;
+ document.getElementById('backupFile').onchange=async e=>{
+  const file=e.target.files?.[0];if(!file)return;let obj;
+  try{obj=JSON.parse(await file.text())}catch(err){document.getElementById('backupPreview').innerHTML='<div class="backup-warning">O arquivo não contém JSON válido.</div>';return}
+  const v=validateBackupObject(obj);
+  if(!v.ok){document.getElementById('backupPreview').innerHTML=`<div class="backup-warning"><strong>Backup rejeitado.</strong> ${esc(v.error)}</div>`;return}
+  const d=v.data;
+  document.getElementById('backupPreview').innerHTML=`<div class="backup-ok"><strong>Backup válido.</strong><br>${d.lots.length} lote(s), ${d.properties.length} imóvel(is) e ${d.events.length} evento(s) históricos identificados.</div><div class="row" style="margin-top:12px"><button class="btn bad" id="confirmRestore">Substituir base atual por este backup</button></div>`;
+  document.getElementById('confirmRestore').onclick=()=>{
+   if(!confirm('Esta operação substituirá integralmente a base atual deste navegador. Deseja continuar?'))return;
+   const r=restoreBackupObject(obj);if(!r.ok)return alert(r.error||'Não foi possível restaurar o backup.');
+   alert('Backup restaurado com sucesso.');render();
+  };
+ };
+
+ const clearBtn=document.getElementById('clearLocalDB');
+ if(clearBtn)clearBtn.onclick=()=>{
+   const r=clearLocalDatabase();
+   if(r?.cancelled)return;
+   if(!r?.ok){alert('A limpeza não pôde ser confirmada. A base não será considerada apagada.'+(r?.error?'\n'+r.error:''));return}
+   alert(`Base local zerada e verificada.\nLotes: ${r.lots}\nImóveis: ${r.properties}\nEventos: ${r.events}`);
+   render();
+ };
+}
+
+
+/* ===== v2.8 — Central de Pendências e Divergências ===== */
+function propertyIssues(p){
+ const out=[];
+ const push=(type,stage,label,detail)=>out.push({type,stage,label,detail:detail||''});
+ const territory=territorialStatus(p);
+ if(territory==='unknown')push('blocking','Cadastro','Natureza territorial a verificar','Classifique o imóvel como urbano ou rural antes de prosseguir.');
+ if(territory==='rural')return out; // fora do escopo não é pendência
+ if(territory!=='urban')return out;
+
+ const fy=p?.fiscal?.years||{};
+ if(!Object.keys(fy).length)push('blocking','Fiscal','Histórico fiscal não informado','Não há exercícios fiscais cadastrados para análise.');
+ else{
+   const known=Object.values(fy).filter(v=>v==='paid'||v==='unpaid').length;
+   if(!known)push('blocking','Fiscal','Histórico fiscal sem dados conclusivos','Os exercícios cadastrados estão sem situação conhecida.');
+ }
+
+ if(!p?.triage?.category)push('blocking','Triagem','Categoria P1/P2/P3 não definida','A categoria operacional é necessária antes do ranking pré-vistoria.');
+ if(p?.triage?.category&&!p?.inspection?.result)push('pending','Vistoria','Aguardando vistoria externa','O imóvel já pode seguir para verificação fática segundo a priorização do lote.');
+
+ if(p?.inspection?.result==='inconclusivo')push('pending','Vistoria','Vistoria inconclusiva','Não há conclusão suficiente quanto à situação de ocupação.');
+
+ if(p?.inspection?.result==='nao_ocupado'){
+   const ipa=computeIPA(p);
+   if(ipa?.score==null)push('blocking','IPA','Núcleo do IPA incompleto','Fiscal e não ocupação precisam estar suficientemente estruturados para consolidar o índice.');
+   (ipa?.pending||[]).forEach(x=>push('pending','IPA',`Informação complementar pendente: ${x}`,'A ausência de informação não é tratada como elemento contrário.'));
+   (ipa?.divergences||[]).forEach(x=>push('divergence','IPA','Divergência relevante',x));
+   if(!p.city||!p.state)push('pending','Econômico','Localização insuficiente para estimativa FIPEZAP','Informar cidade/município e UF caso se pretenda utilizar o MVE. O bairro permanece cadastrado para identificação, mas não interfere no cálculo municipal nesta fase.'); else if(!mveCompatibleSegment(p))push('pending','Econômico','Tipologia sem referência FIPEZAP compatível','O MVE não aplica fator artificial de tipologia. Utilize avaliação técnica ou outro valor documentado.'); else if(!fipezapReferenceFor(p))push('pending','Econômico','Referência FIPEZAP não carregada','Carregar referência FIPEZAP municipal compatível para cálculo automático do MVE.');
+   if(!adoptedEconomicValue(p))push('pending','Econômico','Valor econômico adotado não definido','A análise jurídica pode prosseguir. O valor será necessário quando houver necessidade de desempate econômico na priorização final.');
+ }
+
+ return out;
+}
+function allIssues(){
+ const arr=[];
+ (DB.properties||[]).forEach(p=>propertyIssues(p).forEach(issue=>arr.push({property:p,...issue})));
+ return arr;
+}
+function issueCounts(){
+ const a=allIssues();
+ return {
+   total:a.length,
+   properties:new Set(a.map(x=>x.property.id)).size,
+   blocking:a.filter(x=>x.type==='blocking').length,
+   pending:a.filter(x=>x.type==='pending').length,
+   divergence:a.filter(x=>x.type==='divergence').length
+ };
+}
+function issueTypeLabel(t){return t==='blocking'?'Bloqueio':t==='divergence'?'Divergência':'Pendência'}
+function renderIssues(el){
+ const counts=issueCounts();
+ el.innerHTML=`<div class="topline"><div><h1>Pendências e divergências</h1><p>Visão operacional dos pontos já identificados pelo sistema que exigem complementação, verificação ou atenção.</p></div></div>
+ <div class="issue-grid">
+   <div class="issue-card"><span>Imóveis com apontamentos</span><strong>${counts.properties}</strong></div>
+   <div class="issue-card"><span>Bloqueios</span><strong>${counts.blocking}</strong></div>
+   <div class="issue-card"><span>Pendências</span><strong>${counts.pending}</strong></div>
+   <div class="issue-card"><span>Divergências</span><strong>${counts.divergence}</strong></div>
+ </div>
+ <div class="card">
+   <div class="issue-toolbar">
+     <button class="btn small secondary" data-issue-filter="all">Todos</button>
+     <button class="btn small" data-issue-filter="blocking">Bloqueios</button>
+     <button class="btn small" data-issue-filter="pending">Pendências</button>
+     <button class="btn small" data-issue-filter="divergence">Divergências</button>
+   </div>
+   <div id="issueTable"></div>
+ </div>
+ <div class="notice" style="margin-top:16px"><strong>Leitura correta.</strong> “Pendência” significa informação ou etapa ainda não concluída; “bloqueio” impede a progressão lógica daquela etapa; “divergência” indica tensão entre dados já disponíveis. Nenhum desses estados cria automaticamente conclusão desfavorável ao imóvel.</div>`;
+
+ const draw=(filter='all')=>{
+   const items=allIssues().filter(x=>filter==='all'||x.type===filter);
+   document.getElementById('issueTable').innerHTML=items.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Imóvel</th><th>Tipo</th><th>Etapa</th><th>Apontamento</th><th>Lote(s)</th></tr></thead><tbody>${items.map(x=>`<tr class="issue-row" data-issue-property="${x.property.id}"><td><strong>${esc(x.property.code||x.property.id)}</strong><div class="muted">${esc(x.property.address||'Endereço não informado')}</div></td><td><span class="issue-type ${x.type}">${esc(issueTypeLabel(x.type))}</span></td><td>${esc(x.stage)}</td><td><strong>${esc(x.label)}</strong>${x.detail?`<div class="issue-detail">${esc(x.detail)}</div>`:''}</td><td>${esc(reportLotNames(x.property))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty-state">Nenhum apontamento nesta categoria.</div>`;
+   document.querySelectorAll('[data-issue-property]').forEach(r=>r.onclick=()=>{currentPropertyId=r.dataset.issueProperty;currentPropertyTab='cadastro';currentReturnLotId=null;render()});
+ };
+ draw();
+ document.querySelectorAll('[data-issue-filter]').forEach(b=>b.onclick=()=>draw(b.dataset.issueFilter));
+}
+
+function render(){document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view)); const main=document.getElementById('main'); if(currentPropertyId){renderProperty(main,propertyById(currentPropertyId));return} if(view==='dashboard')renderDashboard(main); else if(view==='lots')renderLots(main); else if(view==='properties')renderProperties(main); else if(view==='issues')renderIssues(main); else if(view==='backup')renderBackup(main); else renderRankings(main)}
+function renderDashboard(el){
+ const total=DB.properties.length, gold=DB.properties.filter(p=>p.gold).length, waiting=DB.properties.filter(p=>inMunicipalScope(p)&&!p.inspection?.result && p.triage?.category).length, occupied=DB.properties.filter(p=>p.inspection?.result==='ocupado').length, rural=DB.properties.filter(p=>territorialStatus(p)==='rural').length, territorialPending=DB.properties.filter(p=>territorialStatus(p)==='unknown').length;
+ el.innerHTML=`<div class="topline"><div><h1>Visão geral</h1><p>Fluxo do método: cadastro, análise fiscal, triagem, vistoria externa, IPA, análise econômica, priorização final e relatórios.</p></div><button class="btn" id="newLot">+ Novo lote</button></div>
+ <div class="grid cards"><div class="card metric"><strong>${DB.lots.length}</strong><span>Lotes</span></div><div class="card metric"><strong>${total}</strong><span>Imóveis únicos</span></div><div class="card metric"><strong>${waiting}</strong><span>Aguardando vistoria</span></div><div class="card metric"><strong>${gold}</strong><span>Imóveis Ouro</span></div></div>
+ <div class="section card"><h2>Estados atuais</h2><div class="row"><span class="pill bad">${rural} rurais fora do escopo</span><span class="pill warn">${territorialPending} com natureza territorial pendente</span><span class="pill info">${occupied} ocupados</span><span class="pill">${DB.properties.filter(p=>p.inspection?.result==='nao_ocupado'&&!p.gold).length} não ocupados não Ouro</span><span class="pill warn">${DB.properties.filter(p=>p.inspection?.result==='inconclusivo').length} inconclusivos</span><span class="pill">${DB.properties.filter(p=>p.inspection?.result==='uso_ocasional').length} uso ocasional</span></div></div>
+ <div class="section card"><div class="topline"><div><h2>Pendências operacionais</h2><p>${issueCounts().properties} imóvel(is) possuem algum apontamento pendente, bloqueio ou divergência.</p></div><button class="btn small secondary" id="openIssues">Ver central</button></div></div>`;
+ document.getElementById('newLot').onclick=showNewLot; document.getElementById('openIssues').onclick=()=>{view='issues';render()};
+}
+
+/* ===== v2.1 — Consolidação entre lotes selecionados ===== */
+function consolidatedUniqueProperties(lotIds){
+ const ids=new Set((lotIds||[]).map(String)),seen=new Set(),out=[];
+ (DB.properties||[]).forEach(p=>{
+   if(!(p.lotIds||[]).some(id=>ids.has(String(id))))return;
+   const k=String(p.id||p.code||p.registration||'');
+   if(!k||seen.has(k))return;
+   seen.add(k);out.push(p);
+ });
+ return out;
+}
+function consolidatedRanked(lotIds){return consolidatedUniqueProperties(lotIds).filter(iviEligible).sort(iviComparator)}
+function consolidationSummary(lotIds){
+ const ps=consolidatedUniqueProperties(lotIds);
+ const z={total:ps.length,ouro:0,nao_ocupado:0,ocupado:0,uso_ocasional:0,inconclusivo:0,sem_vistoria:0,fora_escopo:0,economicCount:0,economicTotal:0};
+ ps.forEach(p=>{
+   const c=lotResultCategory(p);z[c]=(z[c]||0)+1;
+   if(detectGold(p))z.ouro++;
+   const ad=adoptedEconomicValue(p);if(ad&&Number.isFinite(Number(ad.value))){z.economicCount++;z.economicTotal+=Number(ad.value)}
+ });
+ return z;
+}
+function consolidatedRankingHTML(lotIds){
+ const arr=consolidatedRanked(lotIds);
+ if(!arr.length)return `<div class="empty">Nenhum imóvel com IPA consolidado integra o ranking conjunto dos lotes selecionados.</div>`;
+ return `<div class="final-ranking"><table><thead><tr><th>#</th><th>Imóvel</th><th>Classe</th><th>IPA</th><th>Valor adotado</th><th>Lote(s)</th></tr></thead><tbody>${arr.map((p,i)=>`<tr class="${detectGold(p)?'goldrow':''}" data-consol-p="${p.id}"><td class="ranknum">#${i+1}</td><td><strong>${esc(p.code)}</strong><div class="muted">${esc(p.address||'Endereço não informado')}</div></td><td>${detectGold(p)?'⭐ Ouro':esc(iviIPABandLabel(p))}</td><td>${iviIPA(p)}/100</td><td>${iviAdoptedValue(p)>0?brl(iviAdoptedValue(p)):'Não definido'}</td><td>${esc(reportLotNames(p))}</td></tr>`).join('')}</tbody></table><div class="ivi-disclaimer">Ranking conjunto opinativo do universo selecionado. A consolidação não altera retroativamente as posições já registradas nos relatórios de cada lote.</div></div>`;
+}
+function consolidationSnapshotKey(lotIds){return [...(lotIds||[])].map(String).sort().join('|')}
+function consolidationReportHTML(lotIds){
+ const lots=(lotIds||[]).map(id=>lotById(id)).filter(Boolean),sum=consolidationSummary(lotIds);
+ const names=lots.map(l=>l.name||l.code||l.id).join(', ');
+ return `<div class="consol-actions no-print"><button class="btn primary" id="printConsolidation">Imprimir / salvar em PDF</button><button class="btn secondary" id="snapshotConsolidation">Registrar versão</button><button class="btn" id="backConsolidation">Voltar</button></div><div class="snapshot-box no-print"><strong>Versões emitidas</strong>${snapshotListHTML("consolidation",consolidationSnapshotKey(lotIds))}</div><article class="consol-sheet"><header class="report-cover"><div class="report-kicker">Relatório Consolidado de Lotes Selecionados</div><div class="report-title">${esc(names)}</div><div class="report-meta"><div class="meta"><span>Lotes selecionados</span><strong>${lots.length}</strong></div><div class="meta"><span>Imóveis únicos</span><strong>${sum.total}</strong></div><div class="meta"><span>Imóveis Ouro</span><strong>${sum.ouro}</strong></div><div class="meta"><span>Versão do motor</span><strong>${esc(motorVersion())}</strong></div></div></header><section class="consol-grid"><div class="consol-kpi"><span>Imóveis únicos</span><strong>${sum.total}</strong></div><div class="consol-kpi"><span>Não ocupados</span><strong>${sum.nao_ocupado}</strong></div><div class="consol-kpi"><span>Ouro</span><strong>${sum.ouro}</strong></div><div class="consol-kpi"><span>Valor econômico adotado agregado</span><strong>${sum.economicCount?brl(sum.economicTotal):'Não disponível'}</strong></div></section><section class="lot-section"><h3>1. Distribuição dos resultados</h3>${consolidationStatusTableHTML(sum)}</section><section class="lot-section"><h3>2. Priorização conjunta</h3>${consolidatedRankingHTML(lotIds)}</section><section class="lot-section"><div class="report-note"><strong>Natureza da consolidação.</strong> Cada imóvel é contabilizado uma única vez, ainda que tenha aparecido em mais de um lote. A consolidação apenas reaplica o ranking ao universo escolhido e preserva os resultados históricos dos lotes individuais.</div></section><section class="lot-section"><div class="report-note"><strong>Natureza da análise.</strong> A priorização é opinativa e não vinculante. O valor agregado representa patrimônio potencial identificado no universo consolidado e não patrimônio efetivamente incorporado.</div></section><footer class="report-footer"><span>Relatório consolidado de lotes selecionados.</span><span>Motor ${esc(motorVersion())}</span></footer></article>`;
+}
+function consolidationStatusTableHTML(sum){
+ const rows=[['Não ocupados',sum.nao_ocupado],['Ocupados',sum.ocupado],['Uso ocasional',sum.uso_ocasional],['Vistoria inconclusiva',sum.inconclusivo],['Sem vistoria concluída',sum.sem_vistoria],['Fora do escopo territorial',sum.fora_escopo]];
+ return `<table class="report-table"><thead><tr><th>Situação</th><th>Quantidade</th></tr></thead><tbody>${rows.map(([l,n])=>`<tr><td>${esc(l)}</td><td>${n}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderConsolidationPicker(el){
+ const lots=DB.lots||[];
+ el.innerHTML=`<div class="topline"><div><h1>Consolidar lotes</h1><p>Selecione os lotes que deseja analisar em conjunto.</p></div><button class="btn" id="backLots">Voltar</button></div><div class="card consol-picker-wrap"><h2>Lotes disponíveis</h2><div class="consol-lot-picker">${lots.map(l=>`<div class="consol-lot-row"><input type="checkbox" data-consol-lot="${l.id}" id="cl_${l.id}"><label for="cl_${l.id}"><strong>${esc(l.name||l.code||l.id)}</strong><div class="muted">${lotUniqueProperties(l.id).length} imóvel(is) único(s)</div></label></div>`).join('')||'<div class="empty">Nenhum lote cadastrado.</div>'}</div><div class="actions"><button class="btn primary" id="generateConsolidation">Gerar consolidado</button></div><div class="consol-note">A consolidação não altera os resultados históricos de cada lote. Ela apenas reaplica o ranking ao universo selecionado.</div></div>`;
+ document.getElementById('backLots').onclick=()=>renderLots(el);
+ document.getElementById('generateConsolidation').onclick=()=>{
+   const ids=[...document.querySelectorAll('[data-consol-lot]:checked')].map(x=>x.dataset.consolLot);
+   if(!ids.length){alert('Selecione ao menos um lote.');return}
+   const bindConsolidated=()=>{
+     document.getElementById('printConsolidation').onclick=()=>window.print();
+     document.getElementById('backConsolidation').onclick=()=>renderConsolidationPicker(el);
+     const sn=document.getElementById('snapshotConsolidation');if(sn)sn.onclick=()=>{
+       createReportSnapshot('consolidation',consolidationSnapshotKey(ids),'Relatório Consolidado de Lotes',extractArticle(consolidationReportHTML(ids),'consol-sheet'),{lotIds:[...ids],ranking:consolidatedRanked(ids).map((x,i)=>({id:x.id,position:i+1}))});
+       el.innerHTML=consolidationReportHTML(ids);bindConsolidated();
+     };
+     bindSnapshotViewer(el,()=>{el.innerHTML=consolidationReportHTML(ids);bindConsolidated()});
+     el.querySelectorAll('[data-consol-p]').forEach(r=>r.onclick=()=>{currentPropertyId=r.dataset.consolP;currentPropertyTab='cadastro';render()});
+   };
+   el.innerHTML=consolidationReportHTML(ids);bindConsolidated();
+ };
+}
+
+function renderLots(el){
+ el.innerHTML=`<div class="topline"><div><h1>Lotes</h1><p>Organize análises por lotes, preservando cadastro único e evitando duplicidades.</p></div><div class="row"><button class="btn" id="consolidateLots">Consolidar lotes</button><button class="btn" id="newLot">+ Novo lote</button></div></div>
+ <div class="table-wrap"><table class="table"><thead><tr><th>Lote</th><th>Imóveis únicos</th><th>Aguardando vistoria</th><th>Ouro</th><th>Data</th><th></th></tr></thead><tbody>${DB.lots.map(l=>{const ps=lotProps(l.id);return `<tr><td><strong>${esc(l.name)}</strong><div class="muted">${esc(l.description||'')}</div></td><td>${ps.length}</td><td>${ps.filter(p=>!p.inspection?.result&&p.triage?.category).length}</td><td>${ps.filter(p=>p.gold).length}</td><td>${fmtDate(l.date)}</td><td><button class="btn small secondary" data-open-lot="${l.id}">Abrir</button> <button class="btn small ghost" data-import="${l.id}">Importar CSV</button></td></tr>`}).join('')||`<tr><td colspan="6" class="empty">Nenhum lote criado.</td></tr>`}</tbody></table></div>`;
+ document.getElementById('newLot').onclick=showNewLot; document.getElementById('consolidateLots').onclick=()=>renderConsolidationPicker(el); el.querySelectorAll('[data-open-lot]').forEach(b=>b.onclick=()=>renderLotDetail(el,b.dataset.openLot)); el.querySelectorAll('[data-import]').forEach(b=>b.onclick=()=>showImport(b.dataset.import));
+}
+
+/* ===== v2.0 — Relatório Consolidado do Lote ===== */
+
+/* ===== v2.2 — Relatórios individuais em bloco ===== */
+function stripIndividualReportActions(html){
+  return String(html||'').replace(/^<div class="report-actions[\s\S]*?<\/div>\s*/,'');
+}
+function batchIndividualReportsHTML(lotId){
+  const lot=lotById(lotId), ps=lotUniqueProperties(lotId);
+  return `<div class="batch-report-actions no-print"><button class="btn primary" id="printBatchReports">Imprimir / salvar conjunto em PDF</button><button class="btn" id="backBatchReports">Voltar ao lote</button></div>
+  <section class="batch-report-cover">
+    <div class="report-kicker">Conjunto de Relatórios Individuais</div>
+    <div class="report-title">${esc(lot?.name||lotId)}</div>
+    <div class="report-meta">
+      <div class="meta"><span>Imóveis únicos</span><strong>${ps.length}</strong></div>
+      <div class="meta"><span>Relatórios individuais</span><strong>${ps.length}</strong></div>
+      <div class="meta"><span>Versão do motor</span><strong>${esc(motorVersion())}</strong></div>
+      <div class="meta"><span>Gerado em</span><strong>${esc(reportGeneratedAt())}</strong></div>
+    </div>
+    <div class="report-note" style="margin-top:16px">Cada imóvel mantém relatório autônomo e integral, independentemente do resultado da análise. Esta visualização apenas reúne os documentos para impressão ou salvamento conjunto.</div>
+  </section>
+  ${ps.map(p=>`<section class="batch-report-item">${stripIndividualReportActions(individualReportHTML(p))}</section>`).join('')||'<div class="empty">Nenhum imóvel no lote.</div>'}`;
+}
+function bindBatchIndividualReports(el,lotId){
+  const p=el.querySelector('#printBatchReports'); if(p)p.onclick=()=>window.print();
+  const b=el.querySelector('#backBatchReports'); if(b)b.onclick=()=>renderLotDetail(el,lotId);
+}
+
+function lotUniqueProperties(lotId){
+ const seen=new Set(),out=[];
+ (lotProps(lotId)||[]).forEach(p=>{const k=String(p.id||p.code||p.registration||'');if(!k||seen.has(k))return;seen.add(k);out.push(p)});
+ return out;
+}
+function lotResultCategory(p){
+ if(!inMunicipalScope(p))return 'fora_escopo';
+ const r=p?.inspection?.result;
+ return r==='nao_ocupado'?'nao_ocupado':r==='ocupado'?'ocupado':r==='uso_ocasional'?'uso_ocasional':r==='inconclusivo'?'inconclusivo':'sem_vistoria';
+}
+function lotSummary(lotId){
+ const ps=lotUniqueProperties(lotId);
+ const z={total:ps.length,ouro:0,fora_escopo:0,nao_ocupado:0,ocupado:0,uso_ocasional:0,inconclusivo:0,sem_vistoria:0,ipaMuitoAlta:0,ipaAlta:0,ipaInter:0,ipaRed:0,economicCount:0,economicTotal:0};
+ ps.forEach(p=>{
+   z[lotResultCategory(p)]++;
+   if(detectGold(p))z.ouro++;
+   const ipa=iviIPA(p);
+   if(ipa!=null){const b=iviIPABandRank(p); if(b===4)z.ipaMuitoAlta++;else if(b===3)z.ipaAlta++;else if(b===2)z.ipaInter++;else if(b===1)z.ipaRed++}
+   const ad=adoptedEconomicValue(p); if(ad&&Number.isFinite(Number(ad.value))){z.economicCount++;z.economicTotal+=Number(ad.value)}
+ });
+ return z;
+}
+function lotStatusTableHTML(sum){
+ const rows=[['Não ocupados',sum.nao_ocupado],['Ocupados',sum.ocupado],['Uso ocasional',sum.uso_ocasional],['Vistoria inconclusiva',sum.inconclusivo],['Sem vistoria concluída',sum.sem_vistoria],['Fora do escopo territorial',sum.fora_escopo]];
+ return `<table class="report-table"><thead><tr><th>Situação</th><th>Quantidade</th><th>Participação</th></tr></thead><tbody>${rows.map(([l,n])=>{const pct=sum.total?Math.round(n/sum.total*100):0;return `<tr><td>${esc(l)}</td><td>${n}</td><td><div class="lot-bar"><span style="width:${pct}%"></span></div><div class="lot-subtle">${pct}%</div></td></tr>`}).join('')}</tbody></table>`;
+}
+function lotIPATableHTML(sum){return `<table class="report-table"><thead><tr><th>Faixa IPA</th><th>Quantidade</th></tr></thead><tbody><tr><td>Robustez muito alta</td><td>${sum.ipaMuitoAlta}</td></tr><tr><td>Robustez alta</td><td>${sum.ipaAlta}</td></tr><tr><td>Robustez intermediária</td><td>${sum.ipaInter}</td></tr><tr><td>Robustez reduzida</td><td>${sum.ipaRed}</td></tr></tbody></table>`}
+function lotEconomicTableHTML(lotId){
+ const ps=lotUniqueProperties(lotId).filter(p=>adoptedEconomicValue(p)).sort((a,b)=>iviAdoptedValue(b)-iviAdoptedValue(a));
+ if(!ps.length)return `<div class="report-note">Nenhum imóvel do lote possui valor econômico adotado.</div>`;
+ return `<table class="report-table"><thead><tr><th>#</th><th>Imóvel</th><th>Endereço</th><th>Valor adotado</th><th>Classe</th></tr></thead><tbody>${ps.map((p,i)=>`<tr><td>#${i+1}</td><td>${esc(p.code||p.id||'Imóvel')}</td><td>${esc(p.address||'Endereço não informado')}</td><td>${brl(iviAdoptedValue(p))}</td><td>${detectGold(p)?'⭐ Ouro':esc(iviIPABandLabel(p))}</td></tr>`).join('')}</tbody></table>`;
+}
+function lotIndividualReportsListHTML(lotId){
+ return `<table class="report-table"><thead><tr><th>Imóvel</th><th>Situação</th><th>IPA</th><th>Relatório individual</th></tr></thead><tbody>${lotUniqueProperties(lotId).map(p=>{const ipa=iviIPA(p);const c=lotResultCategory(p);const lab={nao_ocupado:'Não ocupado',ocupado:'Ocupado',uso_ocasional:'Uso ocasional',inconclusivo:'Inconclusivo',sem_vistoria:'Em análise',fora_escopo:'Fora do escopo'}[c]||c;return `<tr><td><strong>${esc(p.code||p.id||'Imóvel')}</strong><div class="muted">${esc(p.address||'')}</div></td><td>${esc(lab)}</td><td>${ipa!=null?ipa+'/100':'—'}</td><td>Disponível no cadastro individual</td></tr>`}).join('')}</tbody></table>`;
+}
+function lotReportHTML(lotId){
+ const lot=lotById(lotId),sum=lotSummary(lotId);
+ return `<div class="lot-report-actions no-print"><button class="btn primary" id="printLotReport">Imprimir / salvar em PDF</button><button class="btn secondary" id="snapshotLotReport">Registrar versão</button><button class="btn" id="closeLotReport">Voltar ao lote</button></div><div class="snapshot-box no-print"><strong>Versões emitidas</strong>${snapshotListHTML("lot",lotId)}</div><article class="lot-report-sheet"><header class="lot-report-cover"><div class="report-kicker">Relatório Consolidado do Lote</div><div class="report-title">${esc(lot?.name||lotId)}</div><div class="report-meta"><div class="meta"><span>Imóveis únicos analisados</span><strong>${sum.total}</strong></div><div class="meta"><span>Imóveis Ouro</span><strong>${sum.ouro}</strong></div><div class="meta"><span>Com valor econômico adotado</span><strong>${sum.economicCount}</strong></div><div class="meta"><span>Versão do motor</span><strong>${esc(motorVersion())}</strong></div></div></header><section class="lot-report-grid"><div class="lot-kpi"><span>Total de imóveis únicos</span><strong>${sum.total}</strong></div><div class="lot-kpi"><span>Não ocupados</span><strong>${sum.nao_ocupado}</strong></div><div class="lot-kpi"><span>Ouro</span><strong>${sum.ouro}</strong></div><div class="lot-kpi"><span>Valor econômico adotado agregado</span><strong>${sum.economicCount?brl(sum.economicTotal):'Não disponível'}</strong></div></section><section class="lot-section"><h3>1. Distribuição dos resultados</h3>${lotStatusTableHTML(sum)}</section><section class="lot-section"><h3>2. Distribuição por robustez do IPA</h3>${lotIPATableHTML(sum)}</section><section class="lot-section"><h3>3. Priorização opinativa</h3>${iviRankingHTML(lotId)}</section><section class="lot-section"><h3>4. Valores econômicos adotados</h3>${lotEconomicTableHTML(lotId)}</section><section class="lot-section"><h3>5. Relatórios individuais do lote</h3>${lotIndividualReportsListHTML(lotId)}</section><section class="lot-section"><div class="report-note"><strong>Natureza da análise.</strong> O relatório consolidado organiza os resultados individuais do lote e apresenta priorização opinativa e não vinculante segundo os parâmetros do método. O valor agregado representa patrimônio potencial identificado no universo analisado e não patrimônio efetivamente incorporado.</div></section><footer class="report-footer"><span>Relatório consolidado do lote.</span><span>Motor ${esc(motorVersion())}</span></footer></article>`;
+}
+function bindLotReport(el,lotId){
+ const p=el.querySelector('#printLotReport');if(p)p.onclick=()=>window.print();
+ const sn=el.querySelector('#snapshotLotReport');if(sn)sn.onclick=()=>{
+  createReportSnapshot('lot',lotId,`Relatório Consolidado — ${lotById(lotId)?.name||lotId}`,extractArticle(lotReportHTML(lotId),'lot-report-sheet'),{ranking:iviRankedForLot(lotId).map((x,i)=>({id:x.id,position:i+1}))});
+  el.innerHTML=lotReportHTML(lotId);bindLotReport(el,lotId);
+ };
+ const c=el.querySelector('#closeLotReport');if(c)c.onclick=()=>renderLotDetail(el,lotId);
+ bindSnapshotViewer(el,()=>{el.innerHTML=lotReportHTML(lotId);bindLotReport(el,lotId)});
+}
+
+function renderLotDetail(el,lotId){const l=lotById(lotId),ps=lotProps(lotId); el.innerHTML=`<div class="topline"><div><button class="btn ghost small" id="back">← Lotes</button><h1 style="margin-top:12px">${esc(l.name)}</h1><p>${esc(l.description||'')}</p></div><div class="row"><button class="btn secondary" id="manual">+ Imóvel manual</button><button class="btn" id="import">Importar CSV</button><button class="btn" id="inspectionImport">Importar vistorias</button><button class="btn" id="batchReports">Relatórios individuais em bloco</button><button class="btn" id="lotReport">Relatório consolidado</button></div></div>
+ <div class="table-wrap"><table class="table"><thead><tr><th>Imóvel</th><th>Território</th><th>Tipo</th><th>Fiscal</th><th>Triagem</th><th>Vistoria</th><th>Estado</th></tr></thead><tbody>${ps.map(p=>`<tr class="clickable" data-p="${p.id}"><td><strong>${p.code}</strong><div class="muted">${esc(p.address||'Endereço não informado')}</div></td><td>${territorialPill(p)}</td><td>${esc(catLabel(p.triage?.category)||p.propertyType||'—')}</td><td>${esc(fiscalAnalysis(p).band)}</td><td>${esc(signalsAnalysis(p).label)}</td><td>${esc(inspectionLabel(p.inspection?.result)||'—')}</td><td>${p.gold?'<span class="pill gold">⭐ Ouro</span>':`<span class="pill">${esc(dataStatus(p))}</span>`}</td></tr>`).join('')||`<tr><td colspan="7" class="empty">Nenhum imóvel neste lote.</td></tr>`}</tbody></table></div><div class="section card"><h2>Priorização final</h2>${iviRankingHTML(lotId)}</div>`;
+ document.getElementById('back').onclick=()=>renderLots(el); document.getElementById('manual').onclick=()=>showPropertyForm(lotId); document.getElementById('import').onclick=()=>showImport(lotId); document.getElementById('inspectionImport').onclick=()=>showInspectionImport(lotId); document.getElementById('batchReports').onclick=()=>{el.innerHTML=batchIndividualReportsHTML(lotId);bindBatchIndividualReports(el,lotId)}; document.getElementById('lotReport').onclick=()=>{el.innerHTML=lotReportHTML(lotId);bindLotReport(el,lotId)}; el.querySelectorAll('[data-p]').forEach(r=>r.onclick=()=>{currentReturnLotId=lotId;currentPropertyId=r.dataset.p;currentPropertyTab='cadastro';render()}); el.querySelectorAll('[data-ivi-p]').forEach(r=>r.onclick=()=>{currentReturnLotId=lotId;currentPropertyId=r.dataset.iviP;currentPropertyTab='cadastro';render()}); }
+function renderProperties(el){el.innerHTML=`<div class="topline"><div><h1>Imóveis</h1><p>Cadastro único, independentemente do lote em que o imóvel reapareça.</p></div></div><div class="table-wrap"><table class="table"><thead><tr><th>ID</th><th>Endereço</th><th>Inscrição</th><th>Território</th><th>Lote(s)</th><th>Estado</th></tr></thead><tbody>${DB.properties.map(p=>`<tr class="clickable" data-p="${p.id}"><td><strong>${p.code}</strong></td><td>${esc(p.address||'Não informado')}</td><td class="mono">${esc(p.registration||'Não informada')}</td><td>${territorialPill(p)}</td><td>${p.lotIds.map(id=>esc(lotById(id)?.name||id)).join(', ')}</td><td>${p.gold?'<span class="pill gold">⭐ Ouro</span>':esc(dataStatus(p))}</td></tr>`).join('')||`<tr><td colspan="6" class="empty">Nenhum imóvel cadastrado.</td></tr>`}</tbody></table></div>`; el.querySelectorAll('[data-p]').forEach(r=>r.onclick=()=>{currentPropertyId=r.dataset.p;currentPropertyTab='cadastro';render()});}
+
+function finalRankingByCategory(cat){
+ return DB.properties
+   .filter(p=>iviEligible(p)&&(p.triage?.category||categoryFromPropertyType(p.propertyType))===cat)
+   .sort(iviComparator);
+}
+function finalRankingCategoryHTML(cat){
+ const arr=finalRankingByCategory(cat);
+ const title=cat==='P1'?'Casas em via pública':cat==='P3'?'Apartamentos / unidades condominiais':'Não residenciais';
+ if(!arr.length)return `<div class="card final-rank-card"><h3>${title}</h3><div class="empty">Nenhum imóvel desta categoria possui priorização final disponível.</div></div>`;
+ return `<div class="card final-rank-card"><h3>${title}</h3><table class="table"><thead><tr><th>#</th><th>Imóvel</th><th>Classe</th><th>Fiscal atual</th><th>Não ocupação</th><th>IPA</th><th>Valor adotado</th></tr></thead><tbody>${arr.map((p,i)=>{
+  const val=iviAdoptedValueNullable(p),tie=(i>0&&iviComparator(arr[i-1],p)===0)||(i<arr.length-1&&iviComparator(p,arr[i+1])===0);
+  return `<tr class="clickable ${detectGold(p)?'goldrow':''}" data-p="${p.id}"><td class="ranknum">#${i+1}${tie?' =':''}</td><td><strong>${esc(p.code)}</strong><div class="muted">${esc(p.address||'Endereço não informado')}</div></td><td>${detectGold(p)?'⭐ Ouro':esc(iviIPABandLabel(p))}</td><td>${fiscalAnalysis(p).currentStreak} exercício(s)</td><td>${p.inspection?.result==='nao_ocupado'?(vacancyYearsExact(p)!==null?`${vacancyYearsExact(p)} ano(s)`:durationLabel(vacancyDurationCode(p))):'—'}</td><td>${iviIPA(p)}/100</td><td>${val!==null?brl(val):'Não definido'}</td></tr>`;
+ }).join('')}</tbody></table></div>`;
+}
+
+function renderRankings(el){
+ const cats=['P1','P2','P3'];
+ el.innerHTML=`<div class="topline"><div><h1>Rankings</h1><p>A tela reúne a priorização pré-vistoria e a priorização final, mantendo P1, P2 e P3 como universos separados e não comparáveis entre si.</p></div></div>
+ <section class="rank-section">
+   <h2>1. Ranking pré-vistoria</h2>
+   <p class="muted">Ordenação para orientar a vistoria externa. A categoria é derivada automaticamente da tipologia quando possível.</p>
+   <div class="rank-grid">${cats.map(cat=>{
+     const rs=rankingFor(cat);
+     return `<div class="card rank-card"><h3>${catLabel(cat)}</h3>${rs.length?`<table class="table"><thead><tr><th>#</th><th>Imóvel</th><th>Fiscal atual</th><th>Sinais</th><th>Marcador</th></tr></thead><tbody>${rs.map((x,i)=>`<tr class="clickable" data-p="${x.p.id}"><td>${i+1}</td><td><strong>${x.p.code}</strong><div class="muted">${esc(x.p.address||'')}</div></td><td>${x.fa.known?`${x.fa.currentStreak} exercício(s)`:'—'}</td><td>${x.sa.researched?`${x.sa.positive}/${x.sa.researched} · ${esc(x.sa.label)}`:'Não pesquisado'}</td><td>${x.p.triage?.vacancyHint?'<span class="pill info">◉ indício</span>':'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Sem imóveis.</div>'}</div>`;
+   }).join('')}</div>
+   <div class="footer-note">A priorização pré-vistoria é ordinal: histórico fiscal primeiro; em equivalência fiscal, sinais pesquisados. O marcador de indício prévio de não ocupação não altera a ordem por si só.</div>
+ </section>
+ <section class="rank-section">
+   <h2>2. Priorização final</h2>
+   <p class="muted">Disponível apenas para imóveis que já possuem IPA consolidado. Os três universos continuam separados.</p>
+   <div class="final-rank-grid">${['P1','P3','P2'].map(finalRankingCategoryHTML).join('')}</div>
+   <div class="footer-note">Dentro de cada categoria: Ouro sempre precede; entre Ouro, maior inadimplência fiscal contínua, depois maior duração da não ocupação e valor conhecido; entre não Ouro, maior IPA exato e, em igualdade, maior valor conhecido.</div>
+ </section>`;
+ el.querySelectorAll('[data-p]').forEach(r=>r.onclick=()=>{currentPropertyId=r.dataset.p;currentPropertyTab='cadastro';render()});
+}
+function renderProperty(el,p){if(!p){currentPropertyId=null;render();return} const fa=fiscalAnalysis(p),sa=signalsAnalysis(p),ps=preScore(p); recalc(p); const ev=DB.events.filter(e=>e.propertyId===p.id).sort((a,b)=>a.at.localeCompare(b.at)); el.innerHTML=`<div class="topline"><div><button class="btn ghost small" id="back">← Voltar</button><h1 style="margin-top:12px">${p.code}</h1><p>${esc(p.address||'Endereço não informado')} · inscrição ${esc(p.registration||'não informada')} · ${esc(territorialLabel(territorialStatus(p)))}</p></div>${p.gold?'<span class="pill gold" style="font-size:14px;padding:9px 13px">⭐ OURO</span>':''}</div>
+ <div class="steps">${stepHTML(p)}</div>
+ <div class="tabs">${['cadastro','fiscal','triagem','vistoria','ipa','economico','ivi','relatorio','historico'].map((t,i)=>`<button class="tab ${i===0?'active':''}" data-tab="${t}">${tabLabel(t)}</button>`).join('')}</div>
+ <div id="tabContent"></div>`;
+ document.getElementById('back').onclick=()=>{const lid=currentReturnLotId;currentPropertyId=null;currentPropertyTab='cadastro';currentReturnLotId=null;if(lid){renderLotDetail(document.getElementById('main'),lid)}else render()}; const content=document.getElementById('tabContent'); const show=(t)=>{el.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t)); if(t==='cadastro')content.innerHTML=cadastroHTML(p); if(t==='fiscal')content.innerHTML=fiscalHTML(p,fa); if(t==='triagem')content.innerHTML=triageHTML(p,fa,sa,ps); if(t==='vistoria')content.innerHTML=`<div class="section-intro">O sistema registra o resultado de vistoria realizada externamente; não substitui o instrumento de vistoria.</div>`+inspectionHTML(p); if(t==='ipa')content.innerHTML=`<div class="section-intro">O IPA sintetiza a robustez dos elementos analisados. A nota não representa percentual de probabilidade jurídica.</div>`+ipaHTML(p); if(t==='economico')content.innerHTML=`<div class="section-intro">A análise econômica preserva as diferentes fontes de valor e registra expressamente qual delas foi adotada. Ela complementa a priorização e atua como critério de desempate quando aplicável, sem bloquear a análise metodológica.</div>`+economicHTML(p); if(t==='ivi')content.innerHTML=`<div class="section-intro">A priorização final aplica a ordem consolidada do método: Ouro sempre precede; entre Ouro, o histórico fiscal contínuo é o primeiro critério; entre não Ouro, prevalece o IPA exato.</div><div class="card"><h2>Priorização final</h2>${iviHTML(p,p.lotIds?.[0])}</div>`; if(t==='relatorio'){content.innerHTML=individualReportHTML(p);bindIndividualReport(content,p)} if(t==='historico')content.innerHTML=historyHTML(ev); bindTabActions(t,p,show)}; el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{currentPropertyTab=b.dataset.tab;show(b.dataset.tab)}); show(currentPropertyTab||'cadastro'); }
+function cadastroHTML(p){return `<div class="card"><h2>Cadastro-mãe</h2><div class="kvs"><div>ID interno</div><div><strong>${p.code}</strong> <span class="source">DERIVADO PELO SISTEMA</span></div><div>Inscrição imobiliária</div><div>${esc(p.registration||'Não informada')} <span class="source">${esc(p.sources?.registration||'NÃO INFORMADO')}</span></div><div>CEP</div><div>${esc(p.cep||'Não informado')}</div><div>Logradouro</div><div>${esc(p.street||p.address||'Não informado')} <span class="source">${esc(p.sources?.address||'NÃO INFORMADO')}</span></div><div>Número</div><div>${esc(p.addressNumber||'Não informado')}</div><div>Complemento</div><div>${esc(p.addressComplement||'Não informado')}</div><div>Bairro</div><div>${esc(p.neighborhood||'Não informado')}</div><div>Cidade/Município</div><div>${esc(p.city||'Não informado')}</div><div>UF</div><div>${esc(p.state||'Não informada')}</div><div>Natureza territorial</div><div>${territorialPill(p)} <span class="source">${esc(p.sources?.territorialStatus||'NÃO INFORMADO')}</span></div><div>Tipologia cadastral</div><div>${esc(p.propertyType||'Não informada')}</div><div>Área do terreno</div><div>${p.landArea?esc(p.landArea)+' m²':'Não informada'}</div><div>Área construída/privativa</div><div>${p.builtArea?esc(p.builtArea)+' m²':'Não informada'}</div><div>Valor venal</div><div>${brl(p.venalValue)}</div><div>Lote(s)</div><div>${p.lotIds.map(id=>esc(lotById(id)?.name||id)).join(', ')}</div></div>${territorialStatus(p)==='rural'?'<div class="notice bad" style="margin-top:16px"><strong>Fora do escopo municipal.</strong> O registro permanece no sistema para rastreabilidade e relatório individual, mas não segue para triagem, vistoria ou Ouro.</div>':territorialStatus(p)==='unknown'?'<div class="notice warn" style="margin-top:16px"><strong>Natureza territorial a verificar.</strong> Classifique o imóvel como urbano ou rural antes de prosseguir no fluxo analítico municipal.</div>':''}<div class="row" style="margin-top:16px"><button class="btn secondary" id="editCad">Editar cadastro</button></div></div>`}
+function fiscalHTML(p,fa){const years=p.fiscal?.years||{}; const yrRows=Object.keys(years).sort().map(y=>`<tr><td>${y}</td><td>${years[y]==='paid'?'Pago':years[y]==='unpaid'?'Não pago':'Desconhecido'}</td></tr>`).join(''); return `<div class="grid" style="grid-template-columns:1.2fr .8fr"><div class="card"><h2>Histórico fiscal</h2>${yrRows?`<table class="table"><thead><tr><th>Exercício</th><th>Situação</th></tr></thead><tbody>${yrRows}</tbody></table>`:'<div class="empty">Nenhum exercício informado.</div>'}<div class="row" style="margin-top:14px"><button class="btn secondary" id="editFiscal">Editar histórico</button></div></div><div class="card"><h2>Síntese derivada</h2><div class="kvs"><div>Situação</div><div>${esc(fa.label)}</div><div>Sequência atual</div><div>${fa.currentStreak} exercício(s)</div><div>Maior sequência</div><div>${fa.maxStreak} exercício(s)</div><div>Retomada</div><div>${fa.resumption?'Identificada':'Não identificada'}</div><div>Faixa fiscal</div><div><strong>${esc(fa.band)}</strong></div><div>Score fiscal</div><div>${fa.score??'—'}/100</div></div></div></div>`}
+function triageHTML(p,fa,sa,ps){const t=p.triage||{}; return `<div class="card"><h2>Triagem pré-vistoria</h2>${!inMunicipalScope(p)?`<div class="notice ${territorialStatus(p)==='rural'?'bad':'warn'}">${territorialStatus(p)==='rural'?'Imóvel rural: fora do escopo da análise municipal.':'Natureza territorial ainda não confirmada. A triagem fica bloqueada até a classificação como urbana.'}</div>`:''}<div class="form-grid"><div class="field"><label>Reclamações administrativas</label><div>${triLabel(t.complaints)}</div></div><div class="field"><label>Autos/registros anteriores</label><div>${triLabel(t.records)}</div></div><div class="field"><label>Deterioração/ausência de manutenção documentada</label><div>${triLabel(t.degradation)}</div></div><div class="field"><label>Gravidade dos sinais</label><div>${esc(severityLabel(t.severity))}</div></div><div class="field"><label>Categoria operacional</label><div>${esc(catLabel(t.category)||'Não classificada')}</div></div><div class="field"><label>Indício prévio de não ocupação</label><div>${t.vacancyHint?'<span class="pill info">◉ Indício registrado — não pontua</span>':'Não identificado'}</div></div></div><div class="summary-box" style="margin-top:16px"><div class="kvs"><div>Inadimplência fiscal atual</div><div><strong>${fa.known?`${fa.currentStreak} exercício(s) consecutivo(s)`:'Não apurada'}</strong></div><div>Maior sequência histórica</div><div>${fa.known?`${fa.maxStreak} exercício(s)`:'—'}</div><div>Sinais positivos pesquisados</div><div>${sa.researched?`${sa.positive} de ${sa.researched}`:'Não pesquisados'}</div><div>Leitura dos sinais</div><div>${esc(sa.label)}</div></div><p class="muted" style="margin-top:10px">A ordem pré-vistoria é ordinal: o histórico fiscal é o ponto de partida; em situações fiscais equivalentes, os sinais pesquisados auxiliam a priorização. Não há média ponderada 60/40.</p></div><div class="row" style="margin-top:14px"><button class="btn secondary" id="editTri">Editar triagem</button></div></div>`}
+function inspectionHTML(p){const i=p.inspection||{}; return `<div class="card"><h2>Resultado de vistoria externa</h2>${!inMunicipalScope(p)?`<div class="notice ${territorialStatus(p)==='rural'?'bad':'warn'}">${territorialStatus(p)==='rural'?'Imóvel rural: fora do escopo municipal; não há encaminhamento para vistoria pelo método.':'Natureza territorial pendente; confirme que o imóvel é urbano antes de registrar vistoria.'}</div>`:''}${i.result?`<div class="kvs"><div>Data</div><div>${fmtDate(i.date)}</div><div>Referência</div><div>${esc(i.reference||'Não informada')}</div><div>Responsável informado</div><div>${esc(i.responsible||'Não informado')}</div><div>Resultado</div><div><strong>${esc(inspectionLabel(i.result))}</strong></div>${i.result==='nao_ocupado'?`<div>Duração estimada</div><div>${vacancyYearsExact(p)!==null?`${vacancyYearsExact(p)} ano(s) apurado(s)`:durationLabel(vacancyDurationCode(p))}</div><div>Sustentação</div><div>${supportLabel(i.support)}</div>`:''}</div>`:'<div class="empty">Resultado de vistoria ainda não informado.</div>'}<div class="row" style="margin-top:14px"><button class="btn" id="editInspection">${i.result?'Editar resultado':'Registrar resultado'}</button></div></div>`}
+function ipaHTML(p){
+ const i=p.inspection||{}, f=fiscalAnalysis(p), t=p.triage||{}, ipa=p.ipa||{}, n=ipa.notification||{}, sv=ipa.services||{};
+ if(!inMunicipalScope(p))return `<div class="card"><h2>IPA — Índice Preliminar de Abandono</h2><div class="notice ${territorialStatus(p)==='rural'?'bad':'warn'}">${territorialStatus(p)==='rural'?'<strong>Fora do escopo municipal.</strong> Imóvel rural não segue para consolidação do IPA.':'<strong>Natureza territorial pendente.</strong> Confirme a natureza urbana antes de prosseguir.'}</div></div>`;
+ if(!i.result)return `<div class="card"><h2>IPA — Índice Preliminar de Abandono</h2><div class="notice warn"><strong>Aguardando vistoria externa.</strong> O IPA não é consolidado antes do resultado da verificação fática.</div></div>`;
+ if(i.result!=='nao_ocupado')return `<div class="card"><h2>IPA — Índice Preliminar de Abandono</h2><div class="notice ${i.result==='inconclusivo'?'warn':'info'}"><strong>${inspectionLabel(i.result).toUpperCase()}</strong><br>${i.result==='ocupado'?'A ocupação constatada encerra a trilha ordinária de consolidação do IPA.':i.result==='uso_ocasional'?'O uso ocasional permanece em trilha própria e não é tratado como não ocupação.':'A vistoria não permitiu conclusão suficiente para consolidação do IPA.'}</div></div>`;
+ const notifSummary=notificationSummary(n), serviceSummary=servicesSummary(sv), result=computeIPA(p);
+ const c=result?.components||{};
+ return `<div class="card"><div class="topline"><div><h2>IPA — Índice Preliminar de Abandono</h2><p>Robustez dos elementos indicativos de abandono segundo os dados disponíveis na análise.</p></div><div class="row">${p.gold?'<span class="pill gold" style="font-size:14px;padding:9px 13px">⭐ OURO</span>':''}${result?.score!=null?`<span class="pill info" style="font-size:14px;padding:9px 13px">IPA ${result.score}/100</span>`:''}</div></div>
+ ${result?.score!=null?`<div class="notice"><strong>${result.band}</strong><br><span class="muted">Motor ${result.engine}. A nota não representa percentual de probabilidade; sintetiza a robustez comparativa segundo os parâmetros do método.</span></div>`:''}
+ <div class="section-title">Núcleo da análise</div>
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="summary-box"><h3>Histórico fiscal</h3><div class="kvs"><div>Faixa</div><div><strong>${esc(f.band)}</strong></div><div>Sequência atual</div><div>${f.currentStreak} exercício(s)</div><div>Maior sequência</div><div>${f.maxStreak} exercício(s)</div><div>Retomada histórica</div><div>${f.resumption?'Identificada':'Não identificada'}</div><div>Componente IPA</div><div><strong>${c.fiscal?.points??'—'}/${c.fiscal?.max??45}</strong></div></div><p class="muted" style="margin-top:10px">${esc(c.fiscal?.detail||'')}</p></div>
+  <div class="summary-box"><h3>Não ocupação</h3><div class="kvs"><div>Constatação</div><div><strong>Não ocupado</strong></div><div>Duração estimada</div><div>${vacancyYearsExact(p)!==null?`${vacancyYearsExact(p)} ano(s) apurado(s)`:durationLabel(vacancyDurationCode(p))}</div><div>Sustentação temporal</div><div>${supportLabel(i.support)}</div><div>Longa não ocupação robusta</div><div>${longVacancy(p)?'<span class="pill ok">Sim</span>':'<span class="pill warn">Não consolidada</span>'}</div><div>Componente IPA</div><div><strong>${c.vacancy?.points??'—'}/${c.vacancy?.max??45}</strong></div></div></div>
+ </div>
+ <div class="section-title" style="margin-top:18px">Elementos de reforço</div>
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="summary-box"><h3>Notificações / ciência / inércia</h3><p>${notifSummary}</p><div class="kvs"><div>Reforço IPA</div><div><strong>${c.notification?.points??0}/${c.notification?.max??4}</strong> · ${esc(c.notification?.label||'')}</div></div><button class="btn secondary small" id="editIpaNotif" style="margin-top:10px">${n.status?'Editar':'Registrar'} dados</button></div>
+  <div class="summary-box"><h3>Histórico administrativo / autos</h3><div class="kvs"><div>Reclamações</div><div>${triLabel(t.complaints)}</div><div>Autos/registros</div><div>${triLabel(t.records)}</div><div>Degradação/manutenção</div><div>${triLabel(t.degradation)}</div><div>Gravidade</div><div>${severityLabel(t.severity)}</div><div>Reforço IPA</div><div><strong>${c.administrative?.points??0}/${c.administrative?.max??3}</strong> · ${esc(c.administrative?.label||'')}</div></div><p class="muted" style="margin-top:10px">Dados reaproveitados da Triagem. O indício prévio genérico de não ocupação continua fora da pontuação.</p></div>
+  <div class="summary-box"><h3>Serviços essenciais</h3><p>${serviceSummary}</p><div class="kvs"><div>Reforço IPA</div><div><strong>${c.services?.points??0}/${c.services?.max??3}</strong> · ${esc(c.services?.label||'')}</div></div><button class="btn secondary small" id="editIpaServices" style="margin-top:10px">${sv.water||sv.energy?'Editar':'Registrar'} dados</button></div>
+  <div class="summary-box"><h3>Resultado metodológico atual</h3>${p.gold?'<div class="notice gold"><strong>⭐ OURO</strong><br>Longa inadimplência atual e contínua + longa não ocupação suficientemente sustentada.</div>':'<div class="notice">Não ocupado, sem enquadramento no padrão Ouro pelos dados atuais.</div>'}<p class="muted" style="margin-top:10px">Ouro permanece binário e independente dos reforços. Um não Ouro pode ter IPA elevado, mas nunca precede um Ouro na priorização final sugerida.</p></div>
+ </div>
+ ${result?.divergences?.length?`<div class="notice bad" style="margin-top:16px"><strong>Divergência relevante:</strong> ${esc(result.divergences.join('; '))}. A divergência é explicitada e não escondida dentro da matemática.</div>`:''}
+ ${ipaPendingHTML(n,sv)}
+ <details style="margin-top:16px"><summary><strong>Ver memória do cálculo do IPA</strong></summary><div class="summary-box" style="margin-top:10px"><div class="kvs"><div>Fiscal</div><div>${c.fiscal?.points??'—'}/${c.fiscal?.max??45}</div><div>Não ocupação</div><div>${c.vacancy?.points??'—'}/${c.vacancy?.max??45}</div><div>Notificações/inércia</div><div>${c.notification?.points??0}/${c.notification?.max??4}</div><div>Histórico administrativo</div><div>${c.administrative?.points??0}/${c.administrative?.max??3}</div><div>Serviços</div><div>${c.services?.points??0}/${c.services?.max??3}</div><div><strong>Total</strong></div><div><strong>${result?.score??'—'}/100</strong></div></div></div></details>
+ <div class="footer-note">Núcleo: até 90 pontos (Fiscal + Não ocupação). Reforços: até 10 pontos. Informação desconhecida não gera penalidade nem bônus; permanece indicada como pendência. O usuário altera fatos, nunca o IPA.</div>
+ </div>`;
+}
+
+function notificationSummary(n){
+ if(!n.status||n.status==='unsearched')return '<span class="pill warn">Não pesquisado</span> — não é tratado como ausência.';
+ if(n.status==='none')return '<span class="pill">Pesquisado — nenhuma notificação localizada</span>';
+ const sci=n.science==='yes'?'ciência comprovada':n.science==='no'?'ciência não comprovada':'ciência a verificar';
+ const out=n.outcome==='inert'?'inércia':n.outcome==='action'?'providência/manifestação':n.outcome==='regularized'?'regularização':n.outcome==='unknown'?'resultado a verificar':'resultado não informado';
+ return `<span class="pill info">Notificação existente</span> · ${sci} · ${out}.`;
+}
+function servicesSummary(sv){
+ const parts=[]; if(sv.water)parts.push(`Água: ${serviceStateLabel(sv.water)}`); if(sv.energy)parts.push(`Energia: ${serviceStateLabel(sv.energy)}`);
+ return parts.length?parts.join(' · '):'<span class="pill warn">Não pesquisado</span> — ausência de dado não é tratada como consumo zero.';
+}
+function serviceStateLabel(v){return v==='unsearched'?'não pesquisado':v==='unavailable'?'dado indisponível':v==='inactive'?'inativo':v==='none'?'sem consumo':v==='reduced'?'consumo reduzido':v==='regular'?'consumo regular':'não informado'}
+function severityLabel(v){return v==='high'?'Alta':v==='medium'?'Média':v==='low'?'Baixa':'Não informada'}
+function ipaPendingHTML(n,sv){const pend=[];if(!n.status||n.status==='unsearched')pend.push('notificações');if(!sv.water||sv.water==='unsearched'||sv.water==='unavailable')pend.push('água');if(!sv.energy||sv.energy==='unsearched'||sv.energy==='unavailable')pend.push('energia');return pend.length?`<div class="notice warn" style="margin-top:16px"><strong>Pendências de informação complementar:</strong> ${pend.join(', ')}. Dados desconhecidos não são tratados como elementos contrários.</div>`:''}
+function economicHTML(p){
+ if(!inMunicipalScope(p))return `<div class="card"><h2>Análise econômica</h2><div class="notice bad">Imóvel fora do escopo municipal ou com natureza territorial ainda não confirmada.</div></div>`;
+ const e=economicData(p),m=mveResult(p),ad=adoptedEconomicValue(p),suggest=suggestedEconomicSource(p),tech=e.technicalEvaluations||[],others=e.otherValues||[];
+ const refRows=m.available?`<div class="kvs"><div>Área utilizada</div><div>${m.area.value.toLocaleString('pt-BR')} m² — ${esc(m.area.label)}</div><div>Referência FIPEZAP</div><div><strong>${brl(m.ref)} / m²</strong></div><div>Abrangência</div><div>${esc(m.scopeLabel)}</div><div>Segmento FIPEZAP</div><div>${esc(m.segmentLabel)}</div><div>Data-base</div><div>${m.dateBase?fmtDate(m.dateBase):'Não informada'}</div><div>Valor-base</div><div>${brl(m.base)}</div><div>Ajuste genérico</div><div>${m.adjustmentPct?`${m.adjustmentPct>0?'+':''}${m.adjustmentPct.toLocaleString('pt-BR')}%`:'Sem ajuste'}</div>${m.adjustmentReason?`<div>Motivo do ajuste</div><div>${esc(m.adjustmentReason)}</div>`:''}<div>Estimativa de mercado</div><div><strong>${brl(m.central)}</strong></div></div>`:`<div class="notice warn">Estimativa FIPEZAP ainda não calculável. ${esc(m.reason||'')}</div>`;
+ const techRows=tech.length?`<table class="table"><thead><tr><th>Valor</th><th>Data-base</th><th>Responsável</th><th>Referência</th></tr></thead><tbody>${tech.map(x=>`<tr><td>${brl(x.value)}</td><td>${x.dateBase?fmtDate(x.dateBase):'—'}</td><td>${esc(x.responsible||'—')}</td><td>${esc(x.reference||'—')}</td></tr>`).join('')}</tbody></table>`:'<div class="muted">Nenhuma avaliação técnica informada.</div>';
+ const otherRows=others.length?`<table class="table"><thead><tr><th>Valor</th><th>Natureza</th><th>Data-base</th><th>Fonte</th></tr></thead><tbody>${others.map(x=>`<tr><td>${brl(x.value)}</td><td>${esc(x.nature||'Outro valor')}</td><td>${x.dateBase?fmtDate(x.dateBase):'—'}</td><td>${esc(x.source||'—')}</td></tr>`).join('')}</tbody></table>`:'<div class="muted">Nenhum outro valor documentado.</div>';
+ const sugLabel=suggest?economicSourceOptionLabel(p,suggest):'Nenhuma referência disponível';
+ return `<div class="grid" style="grid-template-columns:1.1fr .9fr"><div class="card"><h2>Valores disponíveis</h2><div class="kvs"><div>Valor venal</div><div>${brl(p.venalValue)} <span class="source">CADASTRO/IPTU</span></div><div>Estimativa FIPEZAP</div><div>${m.available?brl(m.central):'Não calculada'}</div><div>Valor adotado</div><div>${ad?`<strong>${brl(ad.value)}</strong> — ${esc(ad.label)}`:'Não definido'}</div><div>Fonte sugerida</div><div>${esc(sugLabel)}</div></div><div class="row" style="margin-top:16px"><button class="btn" id="editMVE">Configurar MVE</button><button class="btn secondary" id="addTech">+ Avaliação técnica</button><button class="btn ghost" id="addOther">+ Outro valor</button><button class="btn secondary" id="chooseAdopted">Definir valor adotado</button></div></div><div class="card"><h2>Estimativa Paramétrica de Mercado — FIPEZAP</h2>${refRows}<div class="footer-note">Estimativa automática de ordem de grandeza baseada exclusivamente na referência FIPEZAP oficial disponível para o município e segmento compatível. O bairro não altera o cálculo nesta fase. Não substitui avaliação técnica específica do imóvel.</div></div></div><div class="section card"><h2>Avaliações técnicas</h2>${techRows}</div><div class="section card"><h2>Outros valores documentados</h2>${otherRows}</div>${ipeHTML(p)}`;
+}
+
+function economicSourceOptionLabel(p,key){const e=economicData(p);if(key==='venal')return `Valor venal — ${brl(p.venalValue)}`;if(key==='mve'){const r=mveResult(p);return r.available?`Estimativa paramétrica — ${brl(r.central)}`:'Estimativa paramétrica — indisponível'};if(key.startsWith('tech:')){const x=e.technicalEvaluations.find(v=>v.id===key.slice(5));return x?`Avaliação técnica ${x.dateBase?fmtDate(x.dateBase):''} — ${brl(x.value)}`:'Avaliação técnica'}if(key.startsWith('other:')){const x=e.otherValues.find(v=>v.id===key.slice(6));return x?`${x.nature||'Outro valor'} — ${brl(x.value)}`:'Outro valor'}return key}
+function historyHTML(ev){return `<div class="card"><h2>Histórico metodológico</h2>${ev.length?`<table class="table"><thead><tr><th>Data</th><th>Evento</th><th>Detalhe</th></tr></thead><tbody>${ev.map(e=>`<tr><td>${new Date(e.at).toLocaleString('pt-BR')}</td><td>${esc(e.type)}</td><td>${esc(e.detail)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Sem eventos registrados.</div>'}</div>`}
+function bindTabActions(t,p,show){if(t==='cadastro')document.getElementById('editCad').onclick=()=>showPropertyForm(p.lotIds[0],p); if(t==='fiscal')document.getElementById('editFiscal').onclick=()=>showFiscal(p); if(t==='triagem')document.getElementById('editTri').onclick=()=>{if(!inMunicipalScope(p))return alert(territorialStatus(p)==='rural'?'Imóvel rural: fora do escopo municipal do método.':'Confirme primeiro que o imóvel é urbano.');showTriage(p)}; if(t==='vistoria')document.getElementById('editInspection').onclick=()=>{if(!inMunicipalScope(p))return alert(territorialStatus(p)==='rural'?'Imóvel rural: fora do escopo municipal do método.':'Confirme primeiro que o imóvel é urbano.');showInspection(p)}; if(t==='ipa'){const bn=document.getElementById('editIpaNotif'),bs=document.getElementById('editIpaServices');if(bn)bn.onclick=()=>showIpaNotification(p);if(bs)bs.onclick=()=>showIpaServices(p)} if(t==='economico'){const a=document.getElementById('editMVE'),b=document.getElementById('addTech'),c=document.getElementById('addOther'),d=document.getElementById('chooseAdopted');if(a)a.onclick=()=>showMVE(p);if(b)b.onclick=()=>showTechnicalEvaluation(p);if(c)c.onclick=()=>showOtherEconomicValue(p);if(d)d.onclick=()=>showAdoptedEconomicValue(p)}}
+function stepHTML(p){
+ const scope=inMunicipalScope(p),fiscal=scope&&fiscalAnalysis(p).known,tri=scope&&!!p.triage?.category,ins=scope&&!!p.inspection?.result;
+ const ipa=ins&&p.inspection.result==='nao_ocupado',priority=iviEligible(p),economic=economicReady(p);
+ const arr=[['Cadastro',true],['Território',scope],['Fiscal',fiscal],['Triagem',tri],['Vistoria',ins],['IPA',ipa],['Priorização',priority],['Relatório',true]];
+ let currentFound=false;
+ const core=arr.map(([l,d])=>{let c=d?'done':''; if(!d&&!currentFound){c='current';currentFound=true} return `<span class="step ${c}">${l}</span>`}).join('');
+ return core+`<span class="step ${economic?'done':'optional'}">Econômico${economic?'':' · complementar'}</span>`;
+}
+function showNewLot(){modal(`<div class="modal-head"><h2>Novo lote</h2><button class="xbtn" data-close>✕</button></div><div class="form-grid"><div class="field"><label>Identificação</label><input id="lotName" placeholder="Ex.: Lote 01"></div><div class="field"><label>Data de entrada</label><input id="lotDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field full"><label>Descrição opcional</label><textarea id="lotDesc"></textarea></div></div><div class="row" style="margin-top:16px"><button class="btn" id="saveLot">Criar lote</button></div>`); document.getElementById('saveLot').onclick=()=>{const name=document.getElementById('lotName').value.trim(); if(!name)return alert('Informe a identificação do lote.'); if(DB.lots.some(l=>normalize(l.name)===normalize(name)))return alert('Já existe um lote com essa identificação.'); const l={id:uid('LOT'),name,date:document.getElementById('lotDate').value,description:document.getElementById('lotDesc').value.trim(),createdAt:nowISO()}; DB.lots.push(l);save();closeModal();view='lots';render();};}
+
+function onlyDigits(v){return String(v||'').replace(/\D/g,'')}
+function formatCEP(v){
+ const d=onlyDigits(v).slice(0,8);
+ return d.length>5?d.slice(0,5)+'-'+d.slice(5):d;
+}
+async function lookupCEP(cep){
+ const d=onlyDigits(cep);
+ if(d.length!==8)throw new Error('Informe um CEP com 8 dígitos.');
+ const r=await fetch(`https://viacep.com.br/ws/${d}/json/`);
+ if(!r.ok)throw new Error('Não foi possível consultar o CEP.');
+ const data=await r.json();
+ if(data.erro)throw new Error('CEP não encontrado.');
+ return data;
+}
+
+function showPropertyForm(lotId,p=null){
+ modal(`<div class="modal-head"><h2>${p?'Editar cadastro':'Adicionar imóvel'}</h2><button class="xbtn" data-close>✕</button></div>
+ <div class="form-grid">
+  <div class="field"><label>Inscrição imobiliária</label><input id="reg" value="${esc(p?.registration||'')}"></div>
+  <div class="field"><label>CEP</label><div class="row"><input id="cep" maxlength="9" value="${esc(p?.cep||'')}" placeholder="00000-000"><button class="btn small secondary" id="lookupCEPBtn" type="button">Buscar CEP</button></div><div class="helper">Consulta automática pelo ViaCEP.</div></div>
+  <div class="field full"><label>Logradouro</label><input id="addr" value="${esc(p?.street||p?.address||'')}"><div class="helper">Preenchido automaticamente pelo CEP quando disponível.</div></div><div class="field"><label>Número</label><input id="addrNumber" value="${esc(p?.addressNumber||'')}"></div><div class="field"><label>Complemento</label><input id="addrComplement" value="${esc(p?.addressComplement||'')}"></div>
+  <div class="field"><label>Bairro</label><input id="neigh" value="${esc(p?.neighborhood||'')}"><div class="helper">Utilizado na identificação territorial do MVE.</div></div>
+  <div class="field"><label>Cidade/Município</label><input id="city" value="${esc(p?.city||'')}"></div>
+  <div class="field"><label>UF</label><input id="state" maxlength="2" value="${esc(p?.state||'')}" placeholder="BA"></div>
+  <div class="field"><label>Natureza territorial</label><select id="territorial"><option value="unknown" ${!p?.territorialStatus||p?.territorialStatus==='unknown'?'selected':''}>A verificar</option><option value="urban" ${p?.territorialStatus==='urban'?'selected':''}>Urbano</option><option value="rural" ${p?.territorialStatus==='rural'?'selected':''}>Rural — fora do escopo municipal</option></select></div>
+  <div class="field"><label>Tipologia cadastral</label><select id="ptype"><option value="">Selecione</option><option value="Apartamento residencial" ${p?.propertyType==='Apartamento residencial'?'selected':''}>Apartamento residencial</option><option value="Casa" ${p?.propertyType==='Casa'?'selected':''}>Casa</option><option value="Terreno" ${p?.propertyType==='Terreno'?'selected':''}>Terreno</option><option value="Sala/conjunto comercial" ${p?.propertyType==='Sala/conjunto comercial'?'selected':''}>Sala/conjunto comercial</option><option value="Outro" ${p?.propertyType&& !['Apartamento residencial','Casa','Terreno','Sala/conjunto comercial'].includes(p.propertyType)?'selected':''}>Outro</option></select></div><div class="field" id="ptypeOtherWrap" style="${p?.propertyType&& !['Apartamento residencial','Casa','Terreno','Sala/conjunto comercial'].includes(p.propertyType)?'':'display:none'}"><label>Outra tipologia</label><input id="ptypeOther" value="${p?.propertyType&& !['Apartamento residencial','Casa','Terreno','Sala/conjunto comercial'].includes(p.propertyType)?esc(p.propertyType):''}"></div>
+  <div class="field"><label>Área do terreno (m²)</label><input id="land" type="number" step="0.01" value="${esc(p?.landArea||'')}"></div>
+  <div class="field"><label>Área construída/privativa (m²)</label><input id="built" type="number" step="0.01" value="${esc(p?.builtArea||'')}"></div>
+  <div class="field"><label>Valor venal</label><input id="venal" inputmode="decimal" value="${p?.venalValue!==null&&p?.venalValue!==undefined&&p?.venalValue!==''?formatNumberBRInput(p.venalValue):''}"><div class="helper">Padrão brasileiro: 10.000,00.</div></div>
+ </div>
+ <div class="row" style="margin-top:16px"><button class="btn" id="saveP">Salvar</button></div>`);
+ const cepEl=document.getElementById('cep');
+ const typeEl=document.getElementById('ptype'),typeOtherWrap=document.getElementById('ptypeOtherWrap'); typeEl.onchange=()=>typeOtherWrap.style.display=typeEl.value==='Outro'?'':'none';
+ cepEl.oninput=()=>{cepEl.value=formatCEP(cepEl.value)};
+ document.getElementById('lookupCEPBtn').onclick=async()=>{
+  const b=document.getElementById('lookupCEPBtn');const old=b.textContent;b.disabled=true;b.textContent='Consultando...';
+  try{
+    const d=await lookupCEP(cepEl.value);
+    cepEl.value=formatCEP(d.cep);
+    document.getElementById('addr').value=d.logradouro||document.getElementById('addr').value;
+    document.getElementById('neigh').value=d.bairro||document.getElementById('neigh').value;
+    document.getElementById('city').value=d.localidade||document.getElementById('city').value;
+    document.getElementById('state').value=(d.uf||document.getElementById('state').value).toUpperCase();
+  }catch(err){alert(err.message||'Não foi possível consultar o CEP.')}
+  finally{b.disabled=false;b.textContent=old}
+ };
+ bindBRMoneyInput(document.getElementById('venal'));
+ document.getElementById('saveP').onclick=()=>{
+  const reg=document.getElementById('reg').value.trim();
+  if(!p&&reg){
+   const dup=DB.properties.find(x=>normalize(x.registration)===normalize(reg));
+   if(dup){if(!dup.lotIds.includes(lotId))dup.lotIds.push(lotId);event(dup.id,'Duplicidade detectada',`Registro reapareceu em ${lotById(lotId)?.name||lotId}`);save();closeModal();alert(`Imóvel já existente: ${dup.code}. O lote foi associado ao cadastro único.`);render();return}
+  }
+  const target=p||{id:uid('PROP'),code:nextPropertyCode(),lotIds:[lotId],fiscal:{years:{}},triage:{category:categoryFromPropertyType(d.propertyType)},inspection:{},sources:{},createdAt:nowISO()};
+  target.registration=reg;target.cep=formatCEP(cepEl.value);target.street=document.getElementById('addr').value.trim();target.addressNumber=document.getElementById('addrNumber').value.trim();target.addressComplement=document.getElementById('addrComplement').value.trim();target.address=[target.street,target.addressNumber].filter(Boolean).join(', ')+(target.addressComplement?` — ${target.addressComplement}`:'');target.neighborhood=document.getElementById('neigh').value.trim();target.city=document.getElementById('city').value.trim();target.state=document.getElementById('state').value.trim().toUpperCase();
+  const previousTerritorial=target.territorialStatus||'unknown';target.territorialStatus=document.getElementById('territorial').value;target.propertyType=document.getElementById('ptype').value==='Outro'?document.getElementById('ptypeOther').value.trim():document.getElementById('ptype').value;
+  target.triage=target.triage||{};
+  if(!target.triage.category){const autoCat=categoryFromPropertyType(target.propertyType);if(autoCat)target.triage.category=autoCat;}target.landArea=document.getElementById('land').value||null;target.builtArea=document.getElementById('built').value||null;target.venalValue=readBRMoney('venal');
+  target.sources.registration=target.sources.registration||'INFORMADO MANUALMENTE';target.sources.address=target.sources.address||'INFORMADO MANUALMENTE';target.sources.territorialStatus='INFORMADO MANUALMENTE';
+  if(previousTerritorial!==target.territorialStatus)event(target.id,'Natureza territorial atualizada',`${territorialLabel(previousTerritorial)} → ${territorialLabel(target.territorialStatus)}`);
+  if(!p){DB.properties.push(target);event(target.id,'Cadastro criado',`Imóvel incluído em ${lotById(lotId)?.name||lotId}`)}else event(target.id,'Cadastro alterado','Dados cadastrais atualizados');
+  recalc(target);closeModal();currentReturnLotId=lotId;currentPropertyId=target.id;currentPropertyTab='cadastro';render();
+ };
+}
+function showFiscal(p){const years={...(p.fiscal?.years||{})}; const thisYear=new Date().getFullYear(); const min=Math.min(thisYear-9,...Object.keys(years).map(Number).filter(Number.isFinite)); const list=[]; for(let y=min;y<=thisYear;y++)list.push(y); modal(`<div class="modal-head"><h2>Histórico fiscal — ${p.code}</h2><button class="xbtn" data-close>✕</button></div><p class="muted">Ausência de dado deve permanecer como “Desconhecido”.</p><div class="year-grid">${list.map(y=>`<div class="year-item"><strong>${y}</strong><select data-year="${y}"><option value="unknown" ${!years[y]||years[y]==='unknown'?'selected':''}>Desconhecido</option><option value="paid" ${years[y]==='paid'?'selected':''}>Pago</option><option value="unpaid" ${years[y]==='unpaid'?'selected':''}>Não pago</option></select></div>`).join('')}</div><div class="row" style="margin-top:16px"><button class="btn" id="saveFiscal">Salvar histórico</button></div>`); document.getElementById('saveFiscal').onclick=()=>{p.fiscal=p.fiscal||{years:{}}; p.fiscal.years={}; document.querySelectorAll('[data-year]').forEach(s=>p.fiscal.years[s.dataset.year]=s.value);event(p.id,'Histórico fiscal atualizado','Sequência fiscal recalculada');recalc(p);closeModal();render();};}
+function showTriage(p){if(!inMunicipalScope(p))return alert(territorialStatus(p)==='rural'?'Imóvel rural: fora do escopo municipal do método.':'Confirme primeiro que o imóvel é urbano.'); const t=p.triage||{}; modal(`<div class="modal-head"><h2>Triagem pré-vistoria — ${p.code}</h2><button class="xbtn" data-close>✕</button></div><div class="form-grid"><div class="field"><label>Reclamações administrativas</label>${triSelect('complaints',t.complaints)}</div><div class="field"><label>Autos/registros anteriores</label>${triSelect('records',t.records)}</div><div class="field"><label>Deterioração/ausência de manutenção documentada</label>${triSelect('degradation',t.degradation)}</div><div class="field"><label>Gravidade dos sinais</label><select id="severity"><option value="">Não informada</option><option value="low" ${t.severity==='low'?'selected':''}>Baixa</option><option value="medium" ${t.severity==='medium'?'selected':''}>Média</option><option value="high" ${t.severity==='high'?'selected':''}>Alta</option></select></div><div class="field"><label>Categoria operacional</label><select id="category"><option value="">Selecione</option><option value="P1" ${t.category==='P1'?'selected':''}>P1 — Casa em via pública</option><option value="P2" ${t.category==='P2'?'selected':''}>P2 — Não residencial</option><option value="P3" ${t.category==='P3'?'selected':''}>P3 — Unidade condominial</option></select></div><div class="field"><label>Indício prévio de não ocupação</label><select id="vacancyHint"><option value="no" ${!t.vacancyHint?'selected':''}>Não</option><option value="yes" ${t.vacancyHint?'selected':''}>Sim — marcador, sem pontuação</option></select></div></div><div class="row" style="margin-top:16px"><button class="btn" id="saveTri">Salvar triagem</button></div>`); document.getElementById('saveTri').onclick=()=>{p.triage={complaints:document.getElementById('complaints').value,records:document.getElementById('records').value,degradation:document.getElementById('degradation').value,severity:document.getElementById('severity').value,category:document.getElementById('category').value,vacancyHint:document.getElementById('vacancyHint').value==='yes'};event(p.id,'Triagem atualizada',`Categoria ${p.triage.category||'não definida'}; indício prévio ${p.triage.vacancyHint?'sim':'não'}`);recalc(p);closeModal();render();};}
+function showInspection(p){if(!inMunicipalScope(p))return alert(territorialStatus(p)==='rural'?'Imóvel rural: fora do escopo municipal do método.':'Confirme primeiro que o imóvel é urbano.'); const i=p.inspection||{}; modal(`<div class="modal-head"><h2>Resultado de vistoria externa — ${p.code}</h2><button class="xbtn" data-close>✕</button></div><div class="notice">O programa não realiza a vistoria; apenas recebe seu resultado estruturado.</div><div class="form-grid" style="margin-top:14px"><div class="field"><label>Data</label><input id="idate" type="date" value="${esc(i.date||'')}"></div><div class="field"><label>Referência/documento</label><input id="iref" value="${esc(i.reference||'')}"></div><div class="field"><label>Responsável informado</label><input id="iresp" value="${esc(i.responsible||'')}"></div><div class="field"><label>Resultado</label><select id="iresult"><option value="">Selecione</option><option value="nao_ocupado" ${i.result==='nao_ocupado'?'selected':''}>Não ocupado</option><option value="ocupado" ${i.result==='ocupado'?'selected':''}>Ocupado</option><option value="uso_ocasional" ${i.result==='uso_ocasional'?'selected':''}>Uso ocasional</option><option value="inconclusivo" ${i.result==='inconclusivo'?'selected':''}>Inconclusivo</option></select></div><div class="field"><label>Duração estimada da não ocupação</label><select id="idur"><option value="unknown">Não determinada</option><option value="lt1" ${i.duration==='lt1'?'selected':''}>Até 1 ano</option><option value="gt1" ${i.duration==='gt1'?'selected':''}>Mais de 1 ano</option><option value="gt3" ${i.duration==='gt3'?'selected':''}>Mais de 3 anos</option><option value="gt5" ${i.duration==='gt5'?'selected':''}>Mais de 5 anos</option></select><div class="helper">Use a faixa quando não houver duração mais precisa.</div></div><div class="field"><label>Anos efetivamente apurados (opcional)</label><input id="iyears" type="number" min="0" step="0.1" value="${esc(i.durationYears??'')}" placeholder="Ex.: 8"><div class="helper">Quando informado, prevalece para a ordenação temporal e permite distinguir 6, 9 ou 15 anos.</div></div><div class="field"><label>Sustentação temporal</label><select id="isup"><option value="unknown">Não determinada</option><option value="documented" ${i.support==='documented'?'selected':''}>Documentada</option><option value="corroborated" ${i.support==='corroborated'?'selected':''}>Corroborada por múltiplos elementos</option><option value="indicative" ${i.support==='indicative'?'selected':''}>Indicativa</option></select></div></div><div class="row" style="margin-top:16px"><button class="btn" id="saveInspection">Salvar resultado</button></div>`); document.getElementById('saveInspection').onclick=()=>{const result=document.getElementById('iresult').value;if(!result)return alert('Informe o resultado da vistoria.');const yearsRaw=document.getElementById('iyears')?.value;const years=yearsRaw===''?null:Number(yearsRaw);let duration=result==='nao_ocupado'?document.getElementById('idur').value:'unknown';if(result==='nao_ocupado'&&Number.isFinite(years)){duration=years>5?'gt5':years>3?'gt3':years>1?'gt1':'lt1'}p.inspection={date:document.getElementById('idate').value,reference:document.getElementById('iref').value.trim(),responsible:document.getElementById('iresp').value.trim(),result,duration,durationYears:result==='nao_ocupado'&&Number.isFinite(years)?years:null,support:result==='nao_ocupado'?document.getElementById('isup').value:'unknown'};event(p.id,'Resultado de vistoria inserido',inspectionLabel(result));recalc(p); if(p.gold)event(p.id,'Ouro identificado','Longa inadimplência contínua + longa não ocupação suficientemente sustentada + ausência de retomada'); closeModal();render();};}
+function showIpaNotification(p){
+ if(p.inspection?.result!=='nao_ocupado')return alert('Os dados complementares do IPA são consolidados na trilha de não ocupação.');
+ const ipa=p.ipa||{},n=ipa.notification||{};
+ modal(`<div class="modal-head"><h2>Notificações / ciência / inércia — ${p.code}</h2><button class="xbtn" data-close>✕</button></div><div class="notice">Registre apenas a situação já existente na fase de análise. Ausência de pesquisa não equivale a ausência de notificação.</div><div class="form-grid" style="margin-top:14px"><div class="field"><label>Situação da pesquisa</label><select id="nstatus"><option value="unsearched" ${!n.status||n.status==='unsearched'?'selected':''}>Não pesquisado</option><option value="none" ${n.status==='none'?'selected':''}>Pesquisado — nenhuma notificação</option><option value="yes" ${n.status==='yes'?'selected':''}>Notificação existente</option></select></div><div class="field"><label>Ciência comprovada</label><select id="nscience"><option value="unknown" ${!n.science||n.science==='unknown'?'selected':''}>A verificar</option><option value="yes" ${n.science==='yes'?'selected':''}>Sim</option><option value="no" ${n.science==='no'?'selected':''}>Não comprovada</option></select></div><div class="field"><label>Comportamento posterior</label><select id="noutcome"><option value="unknown" ${!n.outcome||n.outcome==='unknown'?'selected':''}>A verificar</option><option value="inert" ${n.outcome==='inert'?'selected':''}>Inércia</option><option value="action" ${n.outcome==='action'?'selected':''}>Manifestação / providência</option><option value="regularized" ${n.outcome==='regularized'?'selected':''}>Regularização</option></select></div><div class="field"><label>Referência / fonte</label><input id="nref" value="${esc(n.reference||'')}"></div><div class="field full"><label>Observação opcional</label><textarea id="nobs">${esc(n.observation||'')}</textarea></div></div><div class="row" style="margin-top:16px"><button class="btn" id="saveNotif">Salvar</button></div>`);
+ document.getElementById('saveNotif').onclick=()=>{p.ipa=p.ipa||{};const status=document.getElementById('nstatus').value;p.ipa.notification={status,science:status==='yes'?document.getElementById('nscience').value:'unknown',outcome:status==='yes'?document.getElementById('noutcome').value:'unknown',reference:document.getElementById('nref').value.trim(),observation:document.getElementById('nobs').value.trim()};event(p.id,'IPA — notificações atualizado',notificationSummary(p.ipa.notification).replace(/<[^>]+>/g,''));recalc(p);closeModal();render();};
+}
+function showIpaServices(p){
+ if(p.inspection?.result!=='nao_ocupado')return alert('Os dados complementares do IPA são consolidados na trilha de não ocupação.');
+ const ipa=p.ipa||{},sv=ipa.services||{};
+ const opts=(val)=>`<option value="unsearched" ${!val||val==='unsearched'?'selected':''}>Não pesquisado</option><option value="unavailable" ${val==='unavailable'?'selected':''}>Dado indisponível</option><option value="inactive" ${val==='inactive'?'selected':''}>Serviço inativo</option><option value="none" ${val==='none'?'selected':''}>Sem consumo</option><option value="reduced" ${val==='reduced'?'selected':''}>Consumo reduzido</option><option value="regular" ${val==='regular'?'selected':''}>Consumo regular</option>`;
+ modal(`<div class="modal-head"><h2>Serviços essenciais — ${p.code}</h2><button class="xbtn" data-close>✕</button></div><div class="notice">Consumo regular pode representar divergência relevante com a não ocupação constatada. Dado não pesquisado ou indisponível permanece desconhecido.</div><div class="form-grid" style="margin-top:14px"><div class="field"><label>Água</label><select id="swater">${opts(sv.water)}</select></div><div class="field"><label>Energia</label><select id="senergy">${opts(sv.energy)}</select></div><div class="field"><label>Período/data-base</label><input id="speriod" value="${esc(sv.period||'')}"></div><div class="field"><label>Fonte</label><input id="sref" value="${esc(sv.reference||'')}"></div><div class="field full"><label>Observação opcional</label><textarea id="sobs">${esc(sv.observation||'')}</textarea></div></div><div class="row" style="margin-top:16px"><button class="btn" id="saveServices">Salvar</button></div>`);
+ document.getElementById('saveServices').onclick=()=>{p.ipa=p.ipa||{};p.ipa.services={water:document.getElementById('swater').value,energy:document.getElementById('senergy').value,period:document.getElementById('speriod').value.trim(),reference:document.getElementById('sref').value.trim(),observation:document.getElementById('sobs').value.trim()};event(p.id,'IPA — serviços atualizado',servicesSummary(p.ipa.services).replace(/<[^>]+>/g,''));recalc(p);closeModal();render();};
+}
+
+const FIPEZAP_XLSX_URL='https://downloads.fipe.org.br/indices/fipezap/fipezap-serieshistoricas.xlsx';
+function ensureSheetJS(){
+ return new Promise((resolve,reject)=>{
+  if(window.XLSX)return resolve(window.XLSX);
+  const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+  sc.onload=()=>resolve(window.XLSX);sc.onerror=()=>reject(new Error('Não foi possível carregar o leitor de planilhas.'));
+  document.head.appendChild(sc);
+ });
+}
+function excelDateISO(v){
+ if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);
+ if(typeof v==='number'&&window.XLSX){const d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`}
+ return String(v||'').slice(0,10);
+}
+async function updateFipezapFromInternet(){
+ const XLSXlib=await ensureSheetJS();
+ const resp=await fetch(FIPEZAP_XLSX_URL,{cache:'no-store'});
+ if(!resp.ok)throw new Error('A planilha oficial FIPEZAP não pôde ser obtida.');
+ const buf=await resp.arrayBuffer(),wb=XLSXlib.read(buf,{type:'array',cellDates:true});
+ const ws=wb.Sheets['Resumo'];if(!ws)throw new Error('Estrutura da planilha FIPEZAP não reconhecida.');
+ const rows=XLSXlib.utils.sheet_to_json(ws,{header:1,raw:true});
+ const dateBase=excelDateISO(rows?.[5]?.[6]);
+ const refs=[];
+ for(let r=7;r<rows.length;r++){
+  const city=rows[r]?.[1],uf=rows[r]?.[2],value=Number(rows[r]?.[6]);
+  if(!city||!uf||!Number.isFinite(value)||value<=0)continue;
+  refs.push({id:uid('FZ'),city:String(city).trim(),state:String(uf).trim().toUpperCase(),neighborhood:'',scope:'municipio',segment:'residencial_apartamento',valuePerM2:value,dateBase,source:'FIPE — série histórica oficial FIPEZAP'});
+ }
+ if(!refs.length)throw new Error('Nenhuma referência de preço médio foi identificada na planilha oficial.');
+ const current=fipezapRefs().filter(x=>x.segment!=='residencial_apartamento'||x.scope!=='municipio');
+ DB.settings.fipezapReferences=[...current,...refs];
+ DB.settings.fipezapUpdatedAt=nowISO();DB.settings.fipezapOfficialDateBase=dateBase;save();
+ return {count:refs.length,dateBase};
+}
+
+function parseFipezapReferenceCSV(text){
+ const rows=parseCSV(text);if(rows.length<2)return [];
+ const headers=rows[0].map(h=>normalize(h));
+ return rows.slice(1).filter(r=>r.some(x=>String(x).trim())).map(r=>{
+  const o=Object.fromEntries(headers.map((h,j)=>[h,r[j]??'']));
+  const get=(...ks)=>{for(const k of ks){const nk=normalize(k);if(o[nk]!==undefined&&String(o[nk]).trim()!=='')return String(o[nk]).trim()}return ''};
+  const rawSeg=normalize(get('segmento','tipo indice','tipo_indice','segment'));
+  const segment=rawSeg.includes('comercial')?'comercial_sala':'residencial_apartamento';
+  return {id:uid('FZ'),city:get('cidade','municipio','município'),state:get('uf','estado').toUpperCase(),neighborhood:'',scope:'municipio',segment,valuePerM2:parseNumberBR(get('valor m2','valor_m2','r$/m2','preco m2','preço m2')),dateBase:get('data base','data_base','competencia','competência'),source:get('fonte','referencia','referência')||'Índice FIPEZAP'};
+ }).filter(x=>x.city&&x.state&&num(x.valuePerM2)>0);
+}
+function showFipezapImport(p){
+ modal(`<div class="modal-head"><h2>Atualizar referências FIPEZAP</h2><button class="xbtn" data-close>✕</button></div><div class="notice">Carregue referências oficiais FIPEZAP. Nesta fase, o MVE utiliza exclusivamente referências municipais; o bairro permanece cadastrado apenas para identificação e futura evolução do produto.</div><div class="field" style="margin-top:14px"><label>CSV de referências</label><input id="fzFile" type="file" accept=".csv,text/csv"><div class="helper">Colunas: cidade; uf; bairro (opcional); segmento; valor_m2; data_base; fonte.</div></div><div id="fzPreview" style="margin-top:14px"></div>`);
+ document.getElementById('fzFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;const refs=parseFipezapReferenceCSV(await f.text());document.getElementById('fzPreview').innerHTML=refs.length?`<div class="notice ok"><strong>${refs.length}</strong> referência(s) válida(s) identificada(s).</div><div class="row" style="margin-top:12px"><button class="btn" id="saveFzRefs">Carregar referências</button></div>`:`<div class="notice bad">Nenhuma referência válida identificada.</div>`;const b=document.getElementById('saveFzRefs');if(b)b.onclick=()=>{const current=fipezapRefs(),key=x=>[normalize(x.city),normalize(x.state),normalize(x.neighborhood||''),x.segment,String(x.dateBase||'')].join('|'),map=new Map(current.map(x=>[key(x),x]));refs.forEach(x=>map.set(key(x),x));DB.settings.fipezapReferences=[...map.values()];save();closeModal();showMVE(p)}};
+}
+function showMVE(p){
+ const e=economicData(p),m=e.mve||{},ref=fipezapReferenceFor(p),seg=mveCompatibleSegment(p),defaultArea=mveDefaultArea(p);
+ modal(`<div class="modal-head"><h2>Estimativa FIPEZAP — ${p.code}</h2><button class="xbtn" data-close>✕</button></div><div class="notice">O MVE é uma estimativa de ordem de grandeza. Para apartamentos residenciais compatíveis, o sistema pode buscar pela internet a planilha oficial FIPEZAP e utilizar automaticamente o preço médio municipal de venda em R$/m². Avaliação técnica específica permanece separada e pode ser adotada em substituição à estimativa.</div><div class="form-grid" style="margin-top:14px"><div class="field"><label>Localização</label><div><strong>${esc(p.neighborhood||'—')}, ${esc(p.city||'—')}/${esc(p.state||'—')}</strong></div></div><div class="field"><label>Segmento compatível</label><div>${seg?esc(mveSegmentLabel(seg)):'<span class="pill warn">Sem segmento FIPEZAP compatível</span>'}</div></div><div class="field"><label>Área do cadastro</label><div>${defaultArea.value?`${defaultArea.value.toLocaleString('pt-BR')} m² — ${esc(defaultArea.label)}`:'Não disponível para esta tipologia'}</div></div><div class="field"><label><input id="mUseOtherArea" type="checkbox" ${m.useOtherArea?'checked':''}> Utilizar área diferente da área cadastral</label></div><div class="field" id="mManualAreaWrap" style="${m.useOtherArea?'':'display:none'}"><label>Outra área utilizada (m²)</label><input id="mManualArea" type="number" step="0.01" value="${esc(m.manualArea||'')}"><div class="helper">Use apenas quando houver fundamento para utilizar área diferente da constante no cadastro.</div></div><div class="field"><label>Referência FIPEZAP localizada</label><div>${ref?`<strong>${brl(ref.valuePerM2)} / m²</strong><div class="helper">${esc(ref.scopeLabel)} · ${ref.dateBase?esc(ref.dateBase):'data-base não informada'}</div>`:'<span class="pill warn">Não localizada na base carregada</span>'}</div></div><div class="field"><label>Ajuste genérico opcional (%)</label><input id="mAdjustment" type="number" step="0.1" value="${esc(m.adjustmentPct||'0')}"><div class="helper">Um único ajuste aproximativo, positivo ou negativo.</div></div><div class="field full"><label>Motivo do ajuste</label><textarea id="mAdjustmentReason">${esc(m.adjustmentReason||'')}</textarea></div><div class="field full"><label>Observações</label><textarea id="mNotes">${esc(m.notes||'')}</textarea></div></div><div class="row" style="margin-top:16px"><button class="btn secondary" id="updateFipezapOnline">Buscar FIPEZAP na internet</button><button class="btn ghost" id="importFipezap">Importar referência municipal</button><button class="btn" id="saveMVE">Salvar e calcular</button></div>`);
+ const ck=document.getElementById('mUseOtherArea'),wrap=document.getElementById('mManualAreaWrap');ck.onchange=()=>wrap.style.display=ck.checked?'':'none';document.getElementById('updateFipezapOnline').onclick=async()=>{
+ const b=document.getElementById('updateFipezapOnline'),old=b.textContent;b.disabled=true;b.textContent='Atualizando...';
+ try{const r=await updateFipezapFromInternet();alert(`FIPEZAP atualizado: ${r.count} cidade(s). Data-base: ${r.dateBase||'não informada'}.`);closeModal();showMVE(p)}
+ catch(err){alert((err.message||'Falha na atualização')+'\n\nSe o navegador bloquear o acesso direto à planilha, use “Importar referência municipal”.')}
+ finally{b.disabled=false;b.textContent=old}
+};
+ document.getElementById('importFipezap').onclick=()=>showFipezapImport(p);document.getElementById('saveMVE').onclick=()=>{e.mve={useOtherArea:ck.checked,manualArea:ck.checked?document.getElementById('mManualArea').value:null,adjustmentPct:document.getElementById('mAdjustment').value,adjustmentReason:document.getElementById('mAdjustmentReason').value.trim(),notes:document.getElementById('mNotes').value.trim(),updatedAt:nowISO()};event(p.id,'MVE atualizado',mveResult(p).available?`Estimativa FIPEZAP ${brl(mveResult(p).central)}`:'Parâmetros econômicos atualizados');save();closeModal();render()};
+}
+
+function showTechnicalEvaluation(p){const e=economicData(p);modal(`<div class="modal-head"><h2>Adicionar avaliação técnica — ${p.code}</h2><button class="xbtn" data-close>✕</button></div><div class="form-grid"><div class="field"><label>Valor</label><input id="tValue" inputmode="decimal" placeholder="10.000,00"></div><div class="field"><label>Data-base</label><input id="tDate" type="date"></div><div class="field"><label>Responsável</label><input id="tResp"></div><div class="field"><label>Referência/documento</label><input id="tRef"></div><div class="field full"><label>Observação</label><textarea id="tObs"></textarea></div></div><div class="row" style="margin-top:16px"><button class="btn" id="saveTech">Adicionar</button></div>`);bindBRMoneyInput(document.getElementById('tValue'));document.getElementById('saveTech').onclick=()=>{const value=readBRMoney('tValue');if(value===null||value<=0)return alert('Informe um valor válido.');e.technicalEvaluations.push({id:uid('AVT'),value,dateBase:document.getElementById('tDate').value,responsible:document.getElementById('tResp').value.trim(),reference:document.getElementById('tRef').value.trim(),observation:document.getElementById('tObs').value.trim(),createdAt:nowISO()});event(p.id,'Avaliação técnica adicionada',brl(value));save();closeModal();render();};}
+function showOtherEconomicValue(p){const e=economicData(p);modal(`<div class="modal-head"><h2>Adicionar outro valor documentado — ${p.code}</h2><button class="xbtn" data-close>✕</button></div><div class="form-grid"><div class="field"><label>Valor</label><input id="oValue" inputmode="decimal" placeholder="10.000,00"></div><div class="field"><label>Natureza</label><input id="oNature" placeholder="Ex.: estimativa de corretor"></div><div class="field"><label>Data-base</label><input id="oDate" type="date"></div><div class="field"><label>Fonte</label><input id="oSource"></div><div class="field full"><label>Observação</label><textarea id="oObs"></textarea></div></div><div class="row" style="margin-top:16px"><button class="btn" id="saveOther">Adicionar</button></div>`);bindBRMoneyInput(document.getElementById('oValue'));document.getElementById('saveOther').onclick=()=>{const value=readBRMoney('oValue');if(value===null||value<=0)return alert('Informe um valor válido.');e.otherValues.push({id:uid('OVE'),value,nature:document.getElementById('oNature').value.trim(),dateBase:document.getElementById('oDate').value,source:document.getElementById('oSource').value.trim(),observation:document.getElementById('oObs').value.trim(),createdAt:nowISO()});event(p.id,'Outro valor econômico adicionado',brl(value));save();closeModal();render();};}
+function showAdoptedEconomicValue(p){const e=economicData(p),opts=[];if(num(p.venalValue)!==null)opts.push(['venal',economicSourceOptionLabel(p,'venal')]);if(mveResult(p).available)opts.push(['mve',economicSourceOptionLabel(p,'mve')]);e.technicalEvaluations.forEach(x=>opts.push(['tech:'+x.id,economicSourceOptionLabel(p,'tech:'+x.id)]));e.otherValues.forEach(x=>opts.push(['other:'+x.id,economicSourceOptionLabel(p,'other:'+x.id)]));if(!opts.length)return alert('Ainda não existe valor econômico disponível para adoção.');const suggested=suggestedEconomicSource(p);modal(`<div class="modal-head"><h2>Valor adotado — ${p.code}</h2><button class="xbtn" data-close>✕</button></div><div class="notice">O sistema sugere uma fonte, mas a escolha permanece explícita. Nenhum dos demais valores é apagado.</div><div class="field" style="margin-top:14px"><label>Referência adotada</label><select id="adopted">${opts.map(([v,l])=>`<option value="${esc(v)}" ${(e.adoptedSource||suggested)===v?'selected':''}>${esc(l)}${suggested===v?' — sugerida':''}</option>`).join('')}</select></div><div class="row" style="margin-top:16px"><button class="btn" id="saveAdopted">Adotar referência</button></div>`);document.getElementById('saveAdopted').onclick=()=>{e.adoptedSource=document.getElementById('adopted').value;e.adoptedAt=nowISO();const ad=adoptedEconomicValue(p);event(p.id,'Valor econômico adotado',ad?`${ad.label}: ${brl(ad.value)}`:'Referência econômica atualizada');save();closeModal();render();};}
+
+/* ===== v2.5 — Importação em lote dos resultados de vistoria externa ===== */
+function inspectionResultFromText(v){
+ const n=normalize(v||'');
+ if(!n)return '';
+ if(n.includes('nao ocupado')||n.includes('desocupado')||n==='vazio')return 'nao_ocupado';
+ if(n.includes('uso ocasional')||n.includes('ocasional'))return 'uso_ocasional';
+ if(n.includes('inconclus'))return 'inconclusivo';
+ if(n.includes('ocupado'))return 'ocupado';
+ return '';
+}
+function inspectionDurationFromText(v){
+ const n=normalize(v||'');
+ if(!n||n.includes('nao determinada')||n.includes('desconhec'))return 'unknown';
+ if(n.includes('mais de 5')||n.includes('>5')||n.includes('superior a 5'))return 'gt5';
+ if(n.includes('mais de 3')||n.includes('>3')||n.includes('superior a 3'))return 'gt3';
+ if(n.includes('mais de 1')||n.includes('>1')||n.includes('superior a 1'))return 'gt1';
+ if(n.includes('ate 1')||n.includes('<=1')||n.includes('inferior a 1'))return 'lt1';
+ return 'unknown';
+}
+function inspectionSupportFromText(v){
+ const n=normalize(v||'');
+ if(!n||n.includes('nao determinada')||n.includes('desconhec'))return 'unknown';
+ if(n.includes('document'))return 'documented';
+ if(n.includes('corrobor'))return 'corroborated';
+ if(n.includes('indic'))return 'indicative';
+ return 'unknown';
+}
+function findPropertyForInspectionImport(o,lotId){
+ const get=(...keys)=>{for(const k of keys)if(o[k]!==undefined&&String(o[k]).trim()!=='')return String(o[k]).trim();return ''};
+ const registration=get('inscricao','inscricao imobiliaria','sql','cadastro');
+ const code=get('codigo','codigo imovel','codigo_imovel','id interno','id_interno','imovel');
+ const lotSet=new Set(lotProps(lotId).map(p=>p.id));
+ let p=null;
+ if(registration)p=DB.properties.find(x=>lotSet.has(x.id)&&normalize(x.registration)===normalize(registration));
+ if(!p&&code)p=DB.properties.find(x=>lotSet.has(x.id)&&normalize(x.code)===normalize(code));
+ return {property:p,registration,code,get};
+}
+function analyzeInspectionImportRow(o,lotId,seen){
+ const f=findPropertyForInspectionImport(o,lotId),p=f.property,get=f.get;
+ const rawResult=get('resultado','resultado vistoria','resultado_vistoria','ocupacao','situacao ocupacao','situacao_ocupacao');
+ const result=inspectionResultFromText(rawResult);
+ const data={
+   date:get('data','data vistoria','data_vistoria'),
+   reference:get('referencia','referencia vistoria','referencia_vistoria','documento'),
+   responsible:get('responsavel','responsavel vistoria','responsavel_vistoria'),
+   result,
+   duration:inspectionDurationFromText(get('duracao','duracao nao ocupacao','duracao_nao_ocupacao','tempo desocupacao','tempo_desocupacao')),
+   durationYears:(()=>{const raw=get('anos','anos desocupacao','anos_desocupacao','duracao anos','duracao_anos');const n=Number(String(raw).replace(',','.'));return Number.isFinite(n)&&n>=0?n:null})(),
+   support:inspectionSupportFromText(get('sustentacao','sustentacao temporal','sustentacao_temporal','prova temporal','prova_temporal'))
+ };
+ if(!p)return {status:'not_found',label:'Imóvel não localizado no lote',data,registration:f.registration,code:f.code};
+ if(seen.has(p.id))return {status:'repeated',label:'Imóvel repetido no arquivo',property:p,data};
+ seen.add(p.id);
+ if(!inMunicipalScope(p))return {status:'out_scope',label:territorialStatus(p)==='rural'?'Rural — fora do escopo':'Natureza territorial pendente',property:p,data};
+ if(!result)return {status:'invalid',label:'Resultado de vistoria inválido ou ausente',property:p,data};
+ if(result==='nao_ocupado'&&data.duration!=='unknown'&&data.support==='unknown'){
+   return {status:'review',label:'Não ocupado — sustentação temporal não informada',property:p,data};
+ }
+ return {status:'ready',label:p.inspection?.result?'Atualizar resultado existente':'Pronto para importar',property:p,data};
+}
+function showInspectionImport(lotId){
+ modal(`<div class="modal-head"><h2>Importar resultados de vistoria externa</h2><button class="xbtn" data-close>✕</button></div>
+ <div class="notice">Importe um CSV produzido fora do sistema. Identifique o imóvel por <strong>inscrição imobiliária</strong> ou <strong>código interno</strong>. Colunas aceitas: resultado, data_vistoria, referencia, responsavel, duracao, anos_desocupacao e sustentacao. O sistema não interpreta “ninguém encontrado” como não ocupação: o arquivo deve trazer o resultado conclusivo da vistoria.</div>
+ <div class="field" style="margin-top:14px"><label>Arquivo CSV de resultados</label><input id="inspectionCsvFile" type="file" accept=".csv,text/csv"></div>
+ <div id="inspectionPreview" style="margin-top:16px"></div>`);
+ const input=document.getElementById('inspectionCsvFile');
+ input.onchange=async()=>{
+   const file=input.files[0];if(!file)return;
+   const txt=await file.text(),rows=parseCSV(txt);
+   if(rows.length<2){document.getElementById('inspectionPreview').innerHTML='<div class="notice bad">Arquivo sem dados suficientes.</div>';return}
+   const headers=rows[0].map(h=>normalize(h));
+   const objs=rows.slice(1).filter(r=>r.some(x=>String(x).trim())).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??''])));
+   const seen=new Set(),analyzed=objs.map(o=>analyzeInspectionImportRow(o,lotId,seen));
+   const n=status=>analyzed.filter(x=>x.status===status).length;
+   const importable=analyzed.filter(x=>['ready','review'].includes(x.status)).length;
+   document.getElementById('inspectionPreview').innerHTML=`
+    <div class="inspection-import-summary">
+      <div class="card metric"><strong>${importable}</strong><span>Importáveis</span></div>
+      <div class="card metric"><strong>${n('not_found')}</strong><span>Não localizados</span></div>
+      <div class="card metric"><strong>${n('repeated')}</strong><span>Repetidos</span></div>
+      <div class="card metric"><strong>${n('out_scope')+n('invalid')}</strong><span>Bloqueados</span></div>
+    </div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Linha</th><th>Imóvel</th><th>Resultado</th><th>Duração</th><th>Sustentação</th><th>Situação</th></tr></thead><tbody>
+    ${analyzed.map((x,i)=>{
+      const p=x.property;
+      const cls=x.status==='ready'?'import-status-ok':x.status==='review'?'import-status-warn':'import-status-bad';
+      return `<tr><td>${i+2}</td><td>${p?`<strong>${esc(p.code)}</strong><div class="muted">${esc(p.registration||p.address||'')}</div>`:esc(x.registration||x.code||'Não identificado')}</td><td>${x.data.result?esc(inspectionLabel(x.data.result)):'—'}</td><td>${x.data.result==='nao_ocupado'?esc(durationLabel(x.data.duration)):'—'}</td><td>${x.data.result==='nao_ocupado'?esc(supportLabel(x.data.support)):'—'}</td><td class="${cls}">${esc(x.label)}</td></tr>`;
+    }).join('')}</tbody></table></div>
+    ${n('review')?'<div class="notice warn" style="margin-top:12px">Há resultados de não ocupação com sustentação temporal não informada. Eles podem ser importados, mas não serão tratados como longa não ocupação suficientemente sustentada para o selo Ouro.</div>':''}
+    <div class="row" style="margin-top:14px"><button class="btn primary" id="confirmInspectionImport" ${importable?'':'disabled'}>Confirmar importação</button></div>`;
+   const btn=document.getElementById('confirmInspectionImport');
+   if(btn)btn.onclick=()=>{
+     let applied=0,goldNew=0;
+     for(const x of analyzed){
+       if(!['ready','review'].includes(x.status))continue;
+       const p=x.property,wasGold=!!detectGold(p);
+       p.inspection={
+         date:x.data.date,
+         reference:x.data.reference,
+         responsible:x.data.responsible,
+         result:x.data.result,
+         duration:x.data.result==='nao_ocupado'?(x.data.durationYears!==null?(x.data.durationYears>5?'gt5':x.data.durationYears>3?'gt3':x.data.durationYears>1?'gt1':'lt1'):x.data.duration):'unknown',
+         durationYears:x.data.result==='nao_ocupado'?x.data.durationYears:null,
+         support:x.data.result==='nao_ocupado'?x.data.support:'unknown'
+       };
+       event(p.id,'Resultado de vistoria importado',`${inspectionLabel(x.data.result)} — importação em lote`);
+       recalc(p);
+       if(!wasGold&&detectGold(p)){goldNew++;event(p.id,'Ouro identificado','Longa inadimplência contínua + longa não ocupação suficientemente sustentada + ausência de retomada')}
+       applied++;
+     }
+     save();closeModal();renderLotDetail(document.getElementById('main'),lotId);
+     alert(`${applied} resultado(s) de vistoria importado(s).${goldNew?` ${goldNew} imóvel(is) passou(aram) a Ouro.`:''}`);
+   };
+ };
+}
+
+function showImport(lotId){modal(`<div class="modal-head"><h2>Importar CSV</h2><button class="xbtn" data-close>✕</button></div><div class="notice">Formato municipal. Aceita inscrição, CEP, endereço/logradouro, número, complemento, bairro, cidade, UF, natureza territorial, tipologia, áreas, valor venal e colunas fiscais por exercício (ex.: IPTU 2024, IPTU 2025). Valores podem usar o padrão brasileiro 10.000,00.</div><div class="field" style="margin-top:14px"><label>Arquivo CSV</label><input id="csvFile" type="file" accept=".csv,text/csv"></div><div id="preview" style="margin-top:16px"></div>`); const input=document.getElementById('csvFile'); input.onchange=async()=>{const file=input.files[0];if(!file)return;const txt=await file.text();const rows=parseCSV(txt);if(rows.length<2){document.getElementById('preview').innerHTML='<div class="notice bad">Arquivo sem dados suficientes.</div>';return} const headers=rows[0].map(h=>normalize(h)); const objs=rows.slice(1).filter(r=>r.some(x=>String(x).trim())).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??'']))); const analyzed=objs.map(o=>analyzeImportRow(o,lotId)); const newN=analyzed.filter(x=>x.status==='new').length,dupN=analyzed.filter(x=>x.status==='duplicate').length,poss=analyzed.filter(x=>x.status==='possible').length; document.getElementById('preview').innerHTML=`<div class="grid cards" style="grid-template-columns:repeat(3,1fr)"><div class="card metric"><strong>${newN}</strong><span>Novos</span></div><div class="card metric"><strong>${dupN}</strong><span>Duplicidades</span></div><div class="card metric"><strong>${poss}</strong><span>Possíveis</span></div></div><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Linha</th><th>Inscrição</th><th>Endereço</th><th>Território</th><th>Status</th></tr></thead><tbody>${analyzed.map((x,i)=>`<tr><td>${i+2}</td><td>${esc(x.data.registration||'—')}</td><td>${esc(x.data.address||'—')}</td><td>${esc(territorialLabel(x.data.territorialStatus))}</td><td>${x.status==='new'?'<span class="pill ok">Novo</span>':x.status==='duplicate'?'<span class="pill warn">Já cadastrado</span>':'<span class="pill info">Possível duplicidade</span>'}</td></tr>`).join('')}</tbody></table></div>${poss?'<div class="notice warn" style="margin-top:12px">Possíveis duplicidades ficarão fora da importação até verificação manual.</div>':''}<div class="row" style="margin-top:14px"><button class="btn" id="confirmImport">Confirmar importação</button></div>`; document.getElementById('confirmImport').onclick=()=>{for(const x of analyzed){if(x.status==='duplicate'){const ex=propertyById(x.existingId);if(!ex.lotIds.includes(lotId))ex.lotIds.push(lotId);event(ex.id,'Duplicidade detectada',`Registro reapareceu em ${lotById(lotId)?.name||lotId}`);continue} if(x.status==='possible'){continue} const d=x.data; const p={id:uid('PROP'),code:nextPropertyCode(),lotIds:[lotId],registration:d.registration,cep:d.cep,address:d.address,street:d.street||d.address,addressNumber:d.addressNumber||'',addressComplement:d.addressComplement||'',neighborhood:d.neighborhood,city:d.city,state:d.state,territorialStatus:d.territorialStatus,propertyType:d.propertyType,landArea:d.landArea,builtArea:d.builtArea,venalValue:d.venalValue,fiscal:{years:d.fiscalYears},triage:{},inspection:{},sources:{registration:'IMPORTADO — CSV',address:'IMPORTADO — CSV',territorialStatus:d.territorialStatus!=='unknown'?'IMPORTADO — CSV':'NÃO INFORMADO'},createdAt:nowISO()}; DB.properties.push(p);event(p.id,'Importado',`Imóvel incluído em ${lotById(lotId)?.name||lotId}`);recalc(p)} save();closeModal();view='lots';render();alert('Importação concluída. Possíveis duplicidades não foram importadas e permanecem pendentes de verificação, evitando cadastro duplicado.');};};}
+
+function splitImportedAddress(raw,explicitNumber='',explicitComplement=''){
+ const text=String(raw||'').trim();
+ let street=text,number=String(explicitNumber||'').trim(),complement=String(explicitComplement||'').trim();
+ if(text&&!number){
+   const m=text.match(/^(.*?),\s*(\d+[A-Za-z0-9\-\/]*)\s*(?:[-–—]\s*(.*))?$/);
+   if(m){street=m[1].trim();number=m[2].trim();if(!complement&&m[3])complement=m[3].trim();}
+ }
+ const address=street+(number?`, ${number}`:'')+(complement?` — ${complement}`:'');
+ return {street,number,complement,address};
+}
+
+function analyzeImportRow(o,lotId){
+ const get=(...keys)=>{for(const k of keys)if(o[k]!==undefined&&String(o[k]).trim()!=='')return String(o[k]).trim();return ''};
+ const registration=get('inscricao','inscricao imobiliaria','sql','cadastro');
+ const cep=formatCEP(get('cep','codigo postal','código postal'));
+ const rawAddress=get('endereco','logradouro','rua');
+ const explicitStreet=get('logradouro','rua');
+ const explicitNumber=get('numero','número','numero endereco','numero_endereco');
+ const explicitComplement=get('complemento','compl');
+ const parsedAddress=splitImportedAddress(explicitStreet||rawAddress,explicitNumber,explicitComplement);
+ const street=parsedAddress.street,addressNumber=parsedAddress.number,addressComplement=parsedAddress.complement,address=parsedAddress.address;
+ const neighborhood=get('bairro'),city=get('cidade','municipio','município'),state=get('uf','estado');
+ const territorialRaw=get('natureza territorial','natureza_territorial','urbano rural','urbano_rural','zona territorial','zona_territorial');
+ const nt=normalize(territorialRaw),territorialStatus=nt.includes('rural')?'rural':nt.includes('urban')?'urban':'unknown';
+ const propertyType=get('tipo','tipologia','uso');
+ const landArea=parseNumberBR(get('area terreno','area_terreno','terreno'));
+ const builtArea=parseNumberBR(get('area construida','area_construida','construcao','area privativa'));
+ const venalValue=parseNumberBR(get('valor venal','valor_venal','vvenal'));
+ const fiscalYears={};
+ Object.entries(o).forEach(([k,v])=>{const m=k.match(/(?:iptu\s*)?(20\d{2})/);if(m){const nv=normalize(v);fiscalYears[m[1]]=nv.includes('nao')||nv.includes('aberto')||nv.includes('inad')?'unpaid':nv.includes('pago')||nv.includes('quit')?'paid':'unknown'}});
+ const data={registration,cep,address,street,addressNumber,addressComplement,neighborhood,city,state:state?String(state).toUpperCase():'',territorialStatus,propertyType,landArea,builtArea,venalValue,fiscalYears};
+ const dup=registration?DB.properties.find(p=>normalize(p.registration)===normalize(registration)):null;if(dup)return{status:'duplicate',existingId:dup.id,data};
+ const poss=address&&DB.properties.find(p=>normalize(p.address)===normalize(address));return{status:poss?'possible':'new',possibleId:poss?.id,data};
+}
+function parseCSV(text){const first=text.split(/\r?\n/)[0]||''; const sep=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':','; const rows=[];let row=[],cell='',q=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'){if(q&&n==='"'){cell+='"';i++}else q=!q}else if(c===sep&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c} if(cell||row.length){row.push(cell);rows.push(row)} return rows}
+
+function formatNumberBRInput(v,decimals=2){
+ const n=Number(v); if(!Number.isFinite(n))return '';
+ return n.toLocaleString('pt-BR',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+}
+function bindBRMoneyInput(el,decimals=2){
+ if(!el)return; el.inputMode='decimal';
+ el.addEventListener('blur',()=>{const n=parseNumberBR(el.value);el.value=n===null?'':formatNumberBRInput(n,decimals)});
+}
+function readBRMoney(id){const el=document.getElementById(id);return el?parseNumberBR(el.value):null}
+
+function parseNumberBR(v){if(v===null||v===undefined||v==='')return null;let s=String(v).trim().replace(/R\$|\s/g,'');if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else if(s.includes(','))s=s.replace(',','.');const n=Number(s);return Number.isFinite(n)?n:null}
+function triSelect(id,val){return `<select id="${id}"><option value="unsearched" ${!val||val==='unsearched'?'selected':''}>Não pesquisado</option><option value="none" ${val==='none'?'selected':''}>Pesquisado — nenhum</option><option value="yes" ${val==='yes'?'selected':''}>Existentes</option></select>`}
+function triLabel(v){return v==='yes'?'Existentes':v==='none'?'Pesquisado — nenhum':'Não pesquisado'}
+
+function categoryFromPropertyType(type){
+ const t=normalize(type||'');
+ if(!t)return '';
+ if(t.includes('apart')||t.includes('unidade condominial')||t.includes('residencial vertical'))return 'P3';
+ if(t.includes('casa')||t.includes('residencia unifamiliar')||t.includes('residencial unifamiliar'))return 'P1';
+ if(t.includes('sala')||t.includes('conjunto comercial')||t.includes('loja')||t.includes('comercial')||t.includes('terreno')||t.includes('galpao')||t.includes('galpão')||t.includes('nao residencial')||t.includes('não residencial'))return 'P2';
+ return '';
+}
+
+function catLabel(v){return v==='P1'?'P1 — Casa em via pública':v==='P2'?'P2 — Não residencial':v==='P3'?'P3 — Unidade condominial':''}
+function inspectionLabel(v){return v==='nao_ocupado'?'Não ocupado':v==='ocupado'?'Ocupado':v==='uso_ocasional'?'Uso ocasional':v==='inconclusivo'?'Inconclusivo':''}
+function durationLabel(v){return v==='gt5'?'Mais de 5 anos':v==='gt3'?'Mais de 3 anos':v==='gt1'?'Mais de 1 ano':v==='lt1'?'Até 1 ano':'Não determinada'}
+function supportLabel(v){return v==='documented'?'Documentada':v==='corroborated'?'Corroborada por múltiplos elementos':v==='indicative'?'Indicativa':'Não determinada'}
+
+/* ===== v1.9 — Relatório Individual automático ===== */
+
+
+function scopeStatusHTML(p){
+  const st=territorialStatus(p);
+  if(st==='rural')return `<span class="pill bad">Fora do escopo municipal</span>`;
+  if(st==='unknown')return `<span class="pill warn">Natureza territorial a verificar</span>`;
+  return `<span class="pill info">Urbano — dentro do escopo</span>`;
+}
+function analysisStateHTML(p){
+  const parts=[scopeStatusHTML(p)];
+  if(p?.inspection?.result)parts.push(`<span class="pill">${esc(inspectionLabel(p.inspection.result))}</span>`);
+  const ipa=computeIPA(p);
+  if(ipa?.score!=null)parts.push(`<span class="pill">IPA ${ipa.score}/100</span>`);
+  if(detectGold(p))parts.push(`<span class="pill gold">⭐ Ouro</span>`);
+  if(economicReady(p))parts.push(`<span class="pill info">Econômico concluído</span>`);
+  if(iviEligible(p))parts.push(`<span class="pill">Priorização final disponível</span>`);
+  return `<div class="status-strip">${parts.join('')}</div>`;
+}
+function uxHelp(text){return `<div class="helper">${esc(text)}</div>`}
+
+function motorVersion(){return DB?.version||'P0-2.21'}
+function reportGeneratedAt(){try{return new Date().toLocaleString('pt-BR')}catch(e){return ''}}
+function reportUpdatedAt(p){try{return p?.updatedAt?new Date(p.updatedAt).toLocaleString('pt-BR'):'Não informada'}catch(e){return p?.updatedAt||'Não informada'}}
+
+function reportFmt(v){
+  return (v===null||v===undefined||v==='')?'Não informado':esc(String(v));
+}
+function reportLotNames(p){
+  const ids=p?.lotIds||[];
+  const names=ids.map(id=>{const l=lotById(id);return l?.name||l?.code||id}).filter(Boolean);
+  return names.length?names.join(', '):'Não informado';
+}
+function reportTerritory(p){
+  return territorialLabel(p?.territorialStatus)||'Não informado';
+}
+function reportInspectionSummary(p){
+  const r=p?.inspection?.result;
+  return inspectionLabel(r)||'Não realizada / não informada';
+}
+function reportGoldText(p){
+  return detectGold(p)?'⭐ Ouro':'Não';
+}
+function reportIPAData(p){
+  const r=computeIPA(p);
+  return r&&r.score!=null?r:null;
+}
+function reportIPEData(p){
+  return ipeResult(p);
+}
+function reportIVIData(p){
+  return iviResult(p,p?.lotIds?.[0]);
+}
+function reportFiscalRows(p){
+  const f=fiscalAnalysis(p);
+  return [
+    ['Situação fiscal atual',f.current||f.status||'Não determinada'],
+    ['Sequência atual de inadimplemento',f.currentRun!=null?`${f.currentRun} exercício(s)`:'Não determinada'],
+    ['Maior sequência histórica',f.maxRun!=null?`${f.maxRun} exercício(s)`:'Não determinada'],
+    ['Retomada identificada',f.hasReturn===true?'Sim':f.hasReturn===false?'Não':'Não determinada'],
+    ['Classificação fiscal',f.band||'Não determinada']
+  ];
+}
+function reportTriagemRows(p){
+  const sg=signalsAnalysis(p);
+  return [
+    ['Categoria operacional',catLabel(p?.triage?.category)||'Não definida'],
+    ['Força dos sinais prévios',sg.label||'Não determinada'],
+    ['Indício prévio de não ocupação',p?.triage?.vacancyHint?'Sim — marcador pré-vistoria':'Não identificado'],
+    ['Função desta etapa','Priorização para vistoria; não constitui conclusão de abandono']
+  ];
+}
+function reportInspectionRows(p){
+  const i=p?.inspection||{};
+  return [
+    ['Resultado',inspectionLabel(i.result)||'Não informado'],
+    ['Data',i.date?fmtDate(i.date):'Não informada'],
+    ['Referência',i.reference||'Não informada'],
+    ['Responsável informado',i.responsible||'Não informado'],
+    ['Duração estimada da não ocupação',vacancyYearsExact(p)!==null?`${vacancyYearsExact(p)} ano(s) apurado(s)`:durationLabel(vacancyDurationCode(p))],
+    ['Sustentação temporal',supportLabel(i.support)]
+  ];
+}
+function reportEconomicRows(p){
+ const e=economicData(p),m=mveResult(p),ad=adoptedEconomicValue(p);
+ const rows=[['Valor venal',p?.venalValue!=null?brl(num(p.venalValue)):'Não informado'],['Data-base do valor venal',p?.venalDate?fmtDate(p.venalDate):'Não informada'],['Estimativa FIPEZAP do sistema',m?.available?brl(m.central):'Não calculada'],['Referência FIPEZAP',m?.available?`${brl(m.ref)}/m² — ${m.scopeLabel}`:'Não disponível'],['Data-base FIPEZAP',m?.available&&m.dateBase?fmtDate(m.dateBase):'Não informada']];
+ const evals=e?.technicalEvaluations||e?.evaluations||[];if(Array.isArray(evals)&&evals.length)evals.forEach((x,idx)=>rows.push([`Avaliação técnica ${idx+1}`,`${brl(num(x.value))}${x.dateBase?' — '+fmtDate(x.dateBase):''}`]));else rows.push(['Avaliação técnica','Não informada']);
+ rows.push(['Valor econômico adotado',ad?brl(ad.value):'Não definido']);rows.push(['Fonte do valor adotado',ad?.label||'Não definida']);rows.push(['Data-base adotada',ad?.dateBase?fmtDate(ad.dateBase):'Não informada']);return rows;
+}
+function reportTable(rows){
+  return `<table class="report-table">${rows.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(String(b))}</td></tr>`).join('')}</table>`;
+}
+function reportPendingList(p){
+  const items=[];
+  if(!inMunicipalScope(p)){
+    items.push('Imóvel fora do escopo territorial municipal da metodologia aplicada.');
+  }
+  if(p?.territorialStatus==='verificar')items.push('Natureza territorial pendente de verificação.');
+  const ia=reportIPAData(p);
+  if(ia?.pending&&Array.isArray(ia.pending)) ia.pending.forEach(x=>items.push(x));
+  if(ia?.divergences&&Array.isArray(ia.divergences)) ia.divergences.forEach(x=>items.push('Divergência: '+x));
+  if(p?.inspection?.result==='inconclusivo')items.push('Vistoria externa inconclusiva quanto à situação de ocupação.');
+  if(!adoptedEconomicValue(p))items.push('Valor econômico adotado ainda não definido.');
+  return [...new Set(items)];
+}
+function reportConclusion(p){
+  const ins=p?.inspection?.result;
+  if(!inMunicipalScope(p)){
+    return `O imóvel permanece documentado no universo analisado, porém se encontra fora do escopo territorial da metodologia municipal aplicada.`;
+  }
+  if(ins==='ocupado'){
+    return `A análise preliminar identificou elementos que justificaram a investigação, mas a vistoria externa constatou ocupação do imóvel. O histórico fiscal, a triagem e o resultado da vistoria permanecem registrados para fins de rastreabilidade.`;
+  }
+  if(ins==='uso_ocasional'){
+    return `A vistoria externa identificou uso ocasional. A situação não é tratada pelo sistema como não ocupação plena e não admite enquadramento como Ouro. O relatório preserva os elementos levantados sem converter a situação intermediária em conclusão de abandono.`;
+  }
+  if(ins==='inconclusivo'){
+    return `Os elementos disponíveis não permitiram conclusão suficiente quanto à situação de ocupação. Por essa razão, o sistema não consolida artificialmente um IPA pleno nem uma posição final de priorização.`;
+  }
+  if(ins!=='nao_ocupado'){
+    return `A análise permanece em andamento. Não há resultado de vistoria externa suficiente para consolidação da etapa jurídico-fática.`;
+  }
+  const ipa=reportIPAData(p), ipe=reportIPEData(p), ivi=reportIVIData(p);
+  const gold=detectGold(p);
+  const parts=[];
+  if(ipa?.score!=null) parts.push(`o imóvel apresenta IPA ${ipa.score}/100 (${ipa.band||iviIPABandLabel(p)})`);
+  if(gold) parts.push(`enquadra-se no padrão Ouro do método`);
+  if(ipe?.available) parts.push(`o valor econômico adotado é ${brl(ipe.value)}`);
+  if(ivi?.available&&ivi.position) parts.push(`ocupa a posição #${ivi.position} de ${ivi.total} no ranking sugerido do lote considerado`);
+  return `Segundo os parâmetros do método e os dados disponíveis na data-base da análise, ${parts.length?parts.join(', '):'a análise foi consolidada com os elementos disponíveis'}.`;
+}
+
+/* ===== v2.7 — Versionamento imutável de relatórios ===== */
+function snapshots(){DB.reportSnapshots=Array.isArray(DB.reportSnapshots)?DB.reportSnapshots:[];return DB.reportSnapshots}
+function snapshotList(type,refKey){
+ return snapshots().filter(x=>x.type===type&&String(x.refKey)===String(refKey)).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+function nextSnapshotVersion(type,refKey){return snapshotList(type,refKey).length+1}
+function extractArticle(html,className){
+ const re=new RegExp(`<article class="${className}">[\\s\\S]*?<\\/article>`);
+ const m=String(html||'').match(re);return m?m[0]:String(html||'');
+}
+function createReportSnapshot(type,refKey,title,html,meta){
+ const snap={id:uid('RPT'),type,refKey,title,version:nextSnapshotVersion(type,refKey),createdAt:nowISO(),engine:motorVersion(),meta:meta||{},html:String(html||'')};
+ snapshots().push(snap);save();return snap;
+}
+function snapshotVersionLabel(x){return `v${x.version} — ${new Date(x.createdAt).toLocaleString('pt-BR')}`}
+function snapshotListHTML(type,refKey){
+ const arr=snapshotList(type,refKey);
+ if(!arr.length)return `<div class="snapshot-meta">Nenhuma versão registrada até o momento.</div>`;
+ return `<div class="snapshot-list">${arr.map(x=>`<div class="snapshot-row"><div><strong>${esc(snapshotVersionLabel(x))}</strong><div class="snapshot-meta">${esc(x.engine||'')} · ${esc(x.title||'')}</div></div><button class="btn small secondary" data-snapshot="${x.id}">Ver versão</button></div>`).join('')}</div>`;
+}
+function viewSnapshotHTML(x){
+ return `<div class="report-actions no-print"><button class="btn primary" id="printSnapshot">Imprimir / salvar em PDF</button><button class="btn" id="backSnapshot">Voltar</button></div><div class="snapshot-banner no-print"><strong>Versão histórica imutável.</strong> ${esc(snapshotVersionLabel(x))}. O conteúdo abaixo reproduz os dados e a posição existentes no momento da emissão.</div><div class="snapshot-view">${x.html}</div>`;
+}
+function bindSnapshotViewer(el,backFn){
+ el.querySelectorAll('[data-snapshot]').forEach(b=>b.onclick=()=>{
+  const x=snapshots().find(v=>v.id===b.dataset.snapshot);if(!x)return;
+  el.innerHTML=viewSnapshotHTML(x);
+  document.getElementById('printSnapshot').onclick=()=>window.print();
+  document.getElementById('backSnapshot').onclick=backFn;
+ });
+}
+
+function individualReportHTML(p){
+  const ipa=reportIPAData(p);
+  const ipe=reportIPEData(p);
+  const ivi=reportIVIData(p);
+  const pending=reportPendingList(p);
+  return `<div class="report-actions no-print"><button class="btn primary" id="printIndividualReport">Imprimir / salvar em PDF</button><button class="btn secondary" id="snapshotIndividualReport">Registrar versão</button><button class="btn" id="backFromReport">Voltar à análise</button></div><div class="snapshot-box no-print"><strong>Versões emitidas</strong>${snapshotListHTML("individual",p.id)}</div>
+  <article class="report-sheet">
+    <header class="report-cover">
+      <div class="report-kicker">Relatório Individual de Análise</div>
+      <div class="report-title">${esc(p.code||'Imóvel')}</div>
+      <div>${esc(p.address||'Endereço não informado')}</div>
+      <div class="report-meta">
+        <div class="meta"><span>Inscrição imobiliária</span><strong>${reportFmt(p.registration)}</strong></div>
+        <div class="meta"><span>Lote(s)</span><strong>${esc(reportLotNames(p))}</strong></div>
+        <div class="meta"><span>Natureza territorial</span><strong>${esc(reportTerritory(p))}</strong></div>
+        <div class="meta"><span>Versão do motor</span><strong>${esc(motorVersion())}</strong></div>
+        <div class="meta"><span>Última atualização da análise</span><strong>${esc(reportUpdatedAt(p))}</strong></div>
+      </div>
+    </header>
+
+    <section class="report-summary">
+      <div class="box"><span>Situação da vistoria</span><strong>${esc(reportInspectionSummary(p))}</strong></div>
+      <div class="box"><span>IPA</span><strong>${ipa?.score!=null?ipa.score+'/100':'Não consolidado'}</strong></div>
+      <div class="box"><span>Ouro</span><strong>${esc(reportGoldText(p))}</strong></div>
+      <div class="box"><span>Valor adotado</span><strong>${ipe?.available?brl(ipe.value):'Não definido'}</strong></div>
+      <div class="box"><span>Posição sugerida</span><strong>${ivi?.available&&ivi.position?'#'+ivi.position+' de '+ivi.total:'Sem posição'}</strong></div>
+    </section>
+
+    <section class="report-section"><h3>1. Identificação e dados cadastrais</h3>${reportTable([
+      ['Inscrição imobiliária',p.registration||'Não informada'],
+      ['CEP',p.cep||'Não informado'],
+      ['Logradouro',p.street||p.address||'Não informado'],
+      ['Número',p.addressNumber||'Não informado'],
+      ['Complemento',p.addressComplement||'Não informado'],
+      ['Bairro',p.neighborhood||'Não informado'],
+      ['Cidade/Município',p.city||'Não informado'],
+      ['UF',p.state||'Não informada'],
+      ['Tipologia',p.propertyType||'Não informada'],
+      ['Categoria operacional',catLabel(p?.triage?.category)||'Não definida'],
+      ['Área do terreno',p.landArea?String(p.landArea)+' m²':'Não informada'],
+      ['Área construída/privativa',p.builtArea?String(p.builtArea)+' m²':'Não informada'],
+      ['Valor venal',p.venalValue!=null?brl(num(p.venalValue)):'Não informado']
+    ])}</section>
+
+    <section class="report-section"><h3>2. Análise fiscal</h3>${reportTable(reportFiscalRows(p))}</section>
+
+    <section class="report-section"><h3>3. Triagem pré-vistoria</h3>${reportTable(reportTriagemRows(p))}</section>
+
+    <section class="report-section"><h3>4. Resultado da vistoria externa</h3>${reportTable(reportInspectionRows(p))}</section>
+
+    <section class="report-section"><h3>5. IPA — Índice Preliminar de Abandono</h3>
+      ${ipa?.score!=null?`<div class="${detectGold(p)?'report-gold':'report-note'}">${detectGold(p)?'⭐ OURO — ':''}IPA ${ipa.score}/100 — ${esc(ipa.band||iviIPABandLabel(p))}</div>${ipaHTML(p)}`:`<div class="report-note">IPA não consolidado para a situação atual do imóvel.</div>`}
+    </section>
+
+    <section class="report-section"><h3>6. Análise econômica</h3>${reportTable(reportEconomicRows(p))}${ipe?.available?ipeHTML(p):''}</section>
+
+    <section class="report-section"><h3>7. Priorização sugerida</h3>${iviHTML(p,p?.lotIds?.[0])}</section>
+
+    ${pending.length?`<section class="report-section"><h3>8. Pendências e limitações</h3><div class="report-warn"><ul>${pending.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></section>`:''}
+
+    <section class="report-section"><h3>${pending.length?'9':'8'}. Conclusão opinativa</h3><div class="report-conclusion">${esc(reportConclusion(p))}</div></section>
+
+    <section class="report-section"><div class="report-note"><strong>Natureza da análise.</strong> A classificação e a ordem de priorização apresentadas resultam da aplicação dos parâmetros do método aos dados disponíveis e possuem natureza opinativa e não vinculante, destinando-se a subsidiar a atuação administrativa.</div></section>
+
+    <footer class="report-footer">
+      <span>Relatório gerado pelo sistema de análise patrimonial imobiliária.</span>
+      <span>Motor ${esc(motorVersion())}</span>
+    </footer>
+  </article>`;
+}
+function bindIndividualReport(el,p){
+  const pr=el.querySelector('#printIndividualReport');if(pr)pr.onclick=()=>window.print();
+  const sn=el.querySelector('#snapshotIndividualReport');if(sn)sn.onclick=()=>{
+    createReportSnapshot('individual',p.id,`Relatório Individual — ${p.code||p.id}`,extractArticle(individualReportHTML(p),'report-sheet'),{lotId:p.lotIds?.[0]||null,ivi:reportIVIData(p)});
+    currentPropertyTab='relatorio';render();
+  };
+  const bk=el.querySelector('#backFromReport');if(bk)bk.onclick=()=>render();
+  bindSnapshotViewer(el,()=>{currentPropertyTab='relatorio';render()});
+}
+
+function tabLabel(t){return({cadastro:'Cadastro',fiscal:'Fiscal',triagem:'Triagem',vistoria:'Vistoria externa',ipa:'IPA',economico:'Econômico',ivi:'Priorização final',relatorio:'Relatório individual',historico:'Histórico'})[t]}
+function modal(html){const m=document.getElementById('modal');m.className='modal';m.innerHTML=`<div class="modal-panel">${html}</div>`;m.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal)}
+function closeModal(){const m=document.getElementById('modal');m.className='hidden';m.innerHTML=''}
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{view=b.dataset.nav;currentPropertyId=null;currentPropertyTab='cadastro';currentReturnLotId=null;render()});
+window.addEventListener('storage',()=>{DB=load();render()});
+render();
+})();
+</script>
+</body>
+</html>
